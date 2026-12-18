@@ -1,6 +1,7 @@
-
 # Retail Smart | End-to-End Retail Analytics
+## Executive Dashboard Preview
 
+![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
 ## Project Overview
 
 Retail Smart is an end-to-end retail analytics and business intelligence project designed to transform complex retail data into actionable business insights.
