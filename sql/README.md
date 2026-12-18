@@ -11,3 +11,4 @@ developed for the Retail Smart Analytics project.
 - Data quality validation
 - Referential integrity checks
 - Data reconciliation
+
