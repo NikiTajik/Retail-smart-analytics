@@ -1,82 +1,120 @@
-# Retail Smart | End-to-End Retail Analytics
-## Executive Dashboard Preview
+# RetailSmart | End-to-End Retail & Supply Chain Analytics
 
-![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
+An end-to-end analytics project simulating retail and supply chain operations, from procurement and inventory management to sales performance and executive reporting.
+
+![RetailSmart Ecosystem](RetailSmart%20retail%20supply%20chain%20ecosystem.png)
+
 ## Project Overview
 
-Retail Smart is an end-to-end retail analytics and business intelligence project designed to transform complex retail data into actionable business insights.
+RetailSmart demonstrates how raw retail data can be transformed into structured, reliable, and actionable business insights using Python, PostgreSQL, and Power BI.
 
-The project integrates data warehousing, data engineering, SQL, Python, and Power BI to support data-driven decision-making.
+The project integrates data engineering, dimensional modeling, data quality validation, and business intelligence to support data-driven decision-making.
 
-## Business Objectives
+## Executive Dashboard
 
-- Monitor sales and profitability performance.
-- Analyze revenue growth and year-over-year trends.
-- Evaluate store and product category performance.
-- Optimize inventory management.
-- Monitor warehouse and supply chain operations.
-- Support executive decision-making through interactive dashboards.
+![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
+
+Explore the [Power BI documentation](power-bi/) for the semantic model, DAX measures, and dashboard setup.
+
+## Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Relational Database Tables | 20 |
+| Data Warehouse Records | 150,000+ |
+| Python Notebooks | 8 |
+| SQL Business Views | 13 |
+
+- Dimensional data modeling
+- End-to-end ETL pipelines
+- Referential integrity and reconciliation checks
+- Executive KPI monitoring and profitability analysis
 
 ## Technology Stack
 
-| Technology | Purpose |
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-E5A00D?style=for-the-badge)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Aiven](https://img.shields.io/badge/Aiven_Cloud-FF3554?style=for-the-badge)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+## Project Architecture
+
+```mermaid
+flowchart LR
+    A[Simulated Retail Data] --> B[Python ETL]
+    B --> C[PostgreSQL Data Warehouse]
+    C --> D[Data Quality & Validation]
+    D --> E[Power BI Semantic Model]
+    E --> F[DAX Measures & KPIs]
+    F --> G[Executive Dashboard]
+    G --> H[Business Insights]
+
+    style A fill:#64748b,color:#fff
+    style B fill:#3776AB,color:#fff
+    style C fill:#4169E1,color:#fff
+    style D fill:#0f766e,color:#fff
+    style E fill:#F2C811,color:#000
+    style F fill:#d97706,color:#fff
+    style G fill:#7c3aed,color:#fff
+    style H fill:#15803d,color:#fff
+```
+
+## Power BI Semantic Model
+
+RetailSmart uses a dimensional data model consisting of 8 fact tables, 11 dimension tables, and 1 bridge table.
+
+The Power BI semantic model contains 38 business relationships, including 32 active and 6 inactive relationships.
+
+### Table Relationship Matrix
+
+![RetailSmart Relationship Map](power-bi/RetailSmart_Relationship_Map.png)
+
+### Detailed Entity Relationship Diagram (ERD)
+
+![RetailSmart Semantic Model ERD](power-bi/RetailSmart_Semantic_Model_ERD.png)
+
+
+## Business KPIs
+
+| Business Metric | Analytical Purpose |
 |---|---|
-| PostgreSQL | Cloud Data Warehouse |
-| Aiven | Cloud Database Hosting |
-| SQL | Data Transformation and Analysis |
-| Python | Data Generation and Validation |
-| Google Colab | Development Environment |
-| Power BI | Business Intelligence and Visualization |
-| DAX | Business Metrics and KPI Calculations |
-| GitHub | Version Control and Documentation |
+| Total Net Sales | Revenue performance |
+| Total Gross Profit | Business profitability |
+| Gross Profit Margin | Profit efficiency |
+| Average Transaction Value | Customer spending |
+| Total Units Sold | Sales volume |
+| Total Transactions | Transaction activity |
+| Year-over-Year Sales Growth | Performance trends |
 
-## Data Warehouse
+## Business Areas
 
-- 20 database tables
-- Over 150,000 records
-- 20 retail stores
-- 3 warehouses
-- Over 5,000 products
-- Dimensional data modeling
-- Fact and dimension tables
+- Product and Supplier Management
+- Procurement and Purchase Orders
+- Transportation and Inbound Shipments
+- Warehouse Operations
+- Inventory and Store Replenishment
+- Sales, Returns and Profitability
+- Data Quality and Validation
 
-## Data Quality and Validation
+## Repository Structure
 
-- Referential integrity: 39/39 checks passed
-- Data reconciliation: 26/26 checks passed
-- Data consistency and validation
+| Folder | Description |
+|---|---|
+| [Python](python/) | Data generation, ETL and validation |
+| [SQL](sql/) | Database schema, constraints and analytical views |
+| [Power BI](power-bi/) | Dashboard, semantic model and DAX measures |
 
-## Power BI Dashboards
+## Data Privacy
 
-### 1. Sales & Profitability Analytics
-
-- Total Net Sales
-- Total Gross Profit
-- Gross Profit Margin
-- Average Transaction Value
-- Total Units Sold
-- Total Transactions
-- Year-over-Year Sales Growth
-- Monthly Revenue Performance
-- Store and Category Performance
-
-### Planned Dashboards
-
-- Inventory Analytics
-- Supply Chain Analytics
-- Warehouse Operations Analytics
-- Executive Performance Overview
-
-## Project Status
-
-In Progress — Sales and Profitability Dashboard developed.
-
-## Dataset
-
-This project uses synthetic retail data for analytical and portfolio demonstration purposes.
+This project uses simulated retail data for educational and portfolio purposes. Public-facing project files use placeholder database connection settings.
 
 ## Author
 
 **Niki Tajik**
 
-Data Analytics | Business Intelligence | SQL | Python | Power BI
+Data & BI Analyst | Business Intelligence | Retail & Supply Chain Analytics
+
+[GitHub Profile](https://github.com/NikiTajik) | [LinkedIn](https://www.linkedin.com/in/nikitajik/)
