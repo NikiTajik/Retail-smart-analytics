@@ -1,53 +1,67 @@
-### [RetailSmart — End-to-End Retail Analytics](https://github.com/NikiTajik/Retail-smart-analytics)
+# RetailSmart | End-to-End Retail & Supply Chain Analytics
 
-An end-to-end analytics project simulating retail and
-supply chain operations, from procurement and inventory
-management to sales performance and executive reporting.
+An end-to-end analytics project simulating retail and supply chain operations, from procurement and inventory management to sales performance and executive reporting.
 
 ## Project Overview
 
-RetailSmart demonstrates how raw retail data can be
-transformed into structured, actionable business insights
-using Python, PostgreSQL, and Power BI.
+RetailSmart demonstrates how raw retail data can be transformed into structured, reliable, and actionable business insights using Python, PostgreSQL, and Power BI.
 
-## Technology Stack
-
-- Python
-- SQL / PostgreSQL
-- Power BI
-- DAX
-- Google Colab
-- Aiven Cloud
-- Git & GitHub
-
-## Project Architecture
-
-Data Generation → Python ETL → PostgreSQL Data Warehouse
-→ Data Validation → Power BI → Business Insights
-
-## Project Highlights
-
-- 20 relational database tables
-- 150,000+ records in the data warehouse validation
-- 8 Python notebooks
-- 13 SQL business views
-- Dimensional data modeling
-- Referential integrity and reconciliation checks
-- Executive sales and profitability dashboard
+The project integrates data engineering, dimensional modeling, data quality validation, and business intelligence to support data-driven decision-making.
 
 ## Executive Dashboard
 
 ![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
 
+Explore the [Power BI documentation](power-bi/) for the semantic model, DAX measures, and dashboard setup.
+
+## Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Relational Database Tables | 20 |
+| Data Warehouse Records | 150,000+ |
+| Python Notebooks | 8 |
+| SQL Business Views | 13 |
+
+- Dimensional data modeling
+- End-to-end ETL pipelines
+- Referential integrity and reconciliation checks
+- Executive KPI monitoring and profitability analysis
+
+## Technology Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-E5A00D?style=for-the-badge)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Aiven](https://img.shields.io/badge/Aiven_Cloud-FF3554?style=for-the-badge)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[Simulated Retail Data] --> B[Python ETL]
+    B --> C[PostgreSQL Data Warehouse]
+    C --> D[Data Quality and Validation]
+    D --> E[Power BI Semantic Model]
+    E --> F[DAX Measures and KPIs]
+    F --> G[Executive Dashboard]
+    G --> H[Business Insights]
+```
+
 ## Business KPIs
 
-- Total Net Sales
-- Total Gross Profit
-- Gross Profit Margin
-- Average Transaction Value
-- Total Units Sold
-- Total Transactions
-- Year-over-Year Sales Growth
+| Business Metric | Analytical Purpose |
+|---|---|
+| Total Net Sales | Revenue performance |
+| Total Gross Profit | Business profitability |
+| Gross Profit Margin | Profit efficiency |
+| Average Transaction Value | Customer spending |
+| Total Units Sold | Sales volume |
+| Total Transactions | Transaction activity |
+| Year-over-Year Sales Growth | Performance trends |
 
 ## Business Areas
 
@@ -69,13 +83,12 @@ Data Generation → Python ETL → PostgreSQL Data Warehouse
 
 ## Data Privacy
 
-This project uses simulated retail data for educational
-and portfolio purposes. Public-facing project files use
-placeholder database connection settings.
+This project uses simulated retail data for educational and portfolio purposes. Public-facing project files use placeholder database connection settings.
 
 ## Author
 
 **Niki Tajik**
 
-Data Analytics | Business Intelligence |
-Retail & Supply Chain Analytics
+Data & BI Analyst | Business Intelligence | Retail & Supply Chain Analytics
+
+[GitHub Profile](https://github.com/NikiTajik) | [LinkedIn](https://www.linkedin.com/in/nikitajik/)
