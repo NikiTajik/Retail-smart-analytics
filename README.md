@@ -10,11 +10,58 @@ RetailSmart demonstrates how raw retail data can be transformed into structured,
 
 The project integrates data engineering, dimensional modeling, data quality validation, and business intelligence to support data-driven decision-making.
 
-## Executive Dashboard
+
+
+## Executive Analytics Dashboards
+
+RetailSmart provides executive-level visibility into retail 
+performance, profitability, procurement, and supply chain risks.
+
+### Sales & Profitability Analytics
+
+An interactive dashboard designed to monitor revenue growth, 
+gross profitability, customer spending, store performance, 
+and product category profitability.
 
 ![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
 
-Explore the [Power BI documentation](power-bi/) for the semantic model, DAX measures, and dashboard setup.
+**Key Analytical Areas:**
+
+- Revenue and profitability
+- Year-over-year sales growth
+- Store performance
+- Product category performance
+- Transaction and sales volume
+- Gross profit margin
+
+[Explore Sales & Profitability Business Insights](Business-Insights/Sales-Profitability-Insights.md)
+
+---
+
+### Supplier Performance & Risk Analytics
+
+An interactive dashboard designed to evaluate procurement 
+performance, supplier reliability, order fulfillment, 
+and supply chain operational risks.
+
+![Supplier Performance & Risk Analytics](power-bi/Supplier%20Performance%20%26%20risk%20Analytics2.jpg)
+
+**Key Analytical Areas:**
+
+- Supplier procurement spending
+- On-time delivery performance
+- Average delivery delays
+- Order fulfillment performance
+- Outstanding order quantities
+- Shipping cost variance
+- Supplier risk identification
+
+[Explore Supplier Performance & Risk Business Insights](Business-Insights/Supplier-Performance-Insights.md)
+
+---
+
+[Explore Power BI Documentation](power-bi/) for the semantic 
+model, DAX measures, table relationships, and dashboard setup.
 
 ## Project Highlights
 
