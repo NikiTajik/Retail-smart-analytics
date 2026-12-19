@@ -96,7 +96,7 @@ table 'retail fact_returns'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_fact_returns = Source{[Schema="retail",Item="fact_returns"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_fact_returns,{"retail.dim_date", "retail.dim_return_reason", "retail.fact_sales"})
 				in

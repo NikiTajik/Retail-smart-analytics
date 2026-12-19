@@ -55,7 +55,7 @@ table 'retail dim_promotion_reason'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_dim_promotion_reason = Source{[Schema="retail",Item="dim_promotion_reason"]}[Data]
 				in
 				    retail_dim_promotion_reason

@@ -90,7 +90,7 @@ table 'retail dim_product'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_dim_product = Source{[Schema="retail",Item="dim_product"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_dim_product,{"retail.fact_store_replenishment", "retail.fact_sales", "retail.fact_purchase_order", "retail.fact_inventory_snapshot", "retail.fact_inventory_movement", "retail.dim_category", "retail.bridge_supplier_product"})
 				in

@@ -134,6 +134,62 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Total Suppliers' = DISTINCTCOUNT('retail dim_supplier'[supplier_key])
+		formatString: #,0
+		lineageTag: 70cfce1e-4872-4b3a-875f-dff4e24b1e35
+
+	measure 'Total Purchase Cost' = SUM('retail fact_purchase_order'[total_order_cost])
+		formatString: $#,0.00
+		lineageTag: d080bdc4-2117-4bf4-922d-c44436ab9046
+
+	measure 'Order Fulfillment Rate' = DIVIDE(SUM('retail fact_purchase_order'[received_quantity]), SUM('retail fact_purchase_order'[ordered_quantity]))
+		formatString: 0.00%
+		lineageTag: b363dcdf-a29d-4ae5-8e04-cb496912cbf8
+
+	measure 'On-Time Delivery Rate' =
+			VAR Delivered = FILTER('retail fact_inbound_shipment', NOT ISBLANK('retail fact_inbound_shipment'[actual_arrival]) && NOT ISBLANK('retail fact_inbound_shipment'[planned_arrival]))
+			VAR OnTime = FILTER(Delivered, 'retail fact_inbound_shipment'[actual_arrival] <= 'retail fact_inbound_shipment'[planned_arrival])
+			RETURN DIVIDE(COUNTROWS(OnTime) + 0, COUNTROWS(Delivered))
+		formatString: 0.00%
+		lineageTag: dd4702d5-e971-4f71-8746-c502b16a3d24
+
+	measure 'Average Delivery Delay' = CALCULATE(AVERAGE('retail fact_inbound_shipment'[delivery_delay_minutes]), 'retail fact_inbound_shipment'[delivery_delay_minutes] > 0, NOT ISBLANK('retail fact_inbound_shipment'[actual_arrival]))
+		formatString: #,0.00
+		lineageTag: 42d87ed1-b699-4151-a9d8-110879faae61
+
+	measure 'Average Delivery Delay (Hours)' = DIVIDE([Average Delivery Delay], 60)
+		formatString: #,0.00
+		lineageTag: 62b215f8-0320-4741-9ebf-f9579406b0ff
+
+	measure 'Outstanding Quantity' = SUM('retail fact_purchase_order'[outstanding_quantity])
+		formatString: #,0
+		lineageTag: 2fc01341-76f9-4e89-b80e-a9c329771e86
+
+	measure 'Total Shipping Cost Variance' = SUM('retail fact_inbound_shipment'[shipping_cost_variance])
+		formatString: $#,0.00
+		lineageTag: ff76d9ff-54b6-458d-9c69-322287209679
+
+	measure 'Top 10 Supplier Purchase Cost' =
+			VAR Suppliers = FILTER(ALLSELECTED('retail dim_supplier'[supplier_name]), NOT ISBLANK(CALCULATE([Total Purchase Cost])))
+			VAR SelectedSuppliers = TOPN(10, Suppliers, [Total Purchase Cost], DESC, 'retail dim_supplier'[supplier_name], ASC)
+			RETURN IF(CONTAINS(SelectedSuppliers, 'retail dim_supplier'[supplier_name], SELECTEDVALUE('retail dim_supplier'[supplier_name])), [Total Purchase Cost])
+		formatString: $#,0.00
+		lineageTag: f6af0a65-1c20-4b1a-882a-0317733263b0
+
+	measure 'Bottom 10 Supplier On-Time Rate' =
+			VAR Suppliers = FILTER(ALLSELECTED('retail dim_supplier'[supplier_name]), NOT ISBLANK(CALCULATE([On-Time Delivery Rate])))
+			VAR SelectedSuppliers = TOPN(10, Suppliers, [On-Time Delivery Rate], ASC, 'retail dim_supplier'[supplier_name], ASC)
+			RETURN IF(CONTAINS(SelectedSuppliers, 'retail dim_supplier'[supplier_name], SELECTEDVALUE('retail dim_supplier'[supplier_name])), [On-Time Delivery Rate])
+		formatString: 0.00%
+		lineageTag: 8815f840-564e-4eb2-a3f0-2694750df663
+
+	measure 'Top 10 Supplier Outstanding Quantity' =
+			VAR Suppliers = FILTER(ALLSELECTED('retail dim_supplier'[supplier_name]), NOT ISBLANK(CALCULATE([Outstanding Quantity])))
+			VAR SelectedSuppliers = TOPN(10, Suppliers, [Outstanding Quantity], DESC, 'retail dim_supplier'[supplier_name], ASC)
+			RETURN IF(CONTAINS(SelectedSuppliers, 'retail dim_supplier'[supplier_name], SELECTEDVALUE('retail dim_supplier'[supplier_name])), [Outstanding Quantity])
+		formatString: #,0
+		lineageTag: cbd117b6-3d8b-4ddb-b322-266a32a8f974
+
 	column Placeholder
 		formatString: 0
 		lineageTag: 9cd16ca1-a445-4183-9cd8-6678a1f36ffa

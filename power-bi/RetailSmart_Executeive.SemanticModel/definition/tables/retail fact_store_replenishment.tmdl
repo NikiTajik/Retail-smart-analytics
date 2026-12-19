@@ -139,7 +139,7 @@ table 'retail fact_store_replenishment'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_fact_store_replenishment = Source{[Schema="retail",Item="fact_store_replenishment"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_fact_store_replenishment,{"retail.dim_date(request_date_key)", "retail.dim_product", "retail.dim_store", "retail.dim_warehouse", "retail.dim_date(expected_delivery_date_key)", "retail.dim_date(actual_delivery_date_key)"})
 				in

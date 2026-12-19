@@ -203,7 +203,7 @@ table 'retail fact_warehouse_operations'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_fact_warehouse_operations = Source{[Schema="retail",Item="fact_warehouse_operations"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_fact_warehouse_operations,{"retail.dim_date", "retail.dim_warehouse", "retail.fact_inbound_shipment"})
 				in

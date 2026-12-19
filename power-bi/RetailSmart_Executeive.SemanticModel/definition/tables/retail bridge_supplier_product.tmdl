@@ -79,7 +79,7 @@ table 'retail bridge_supplier_product'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_bridge_supplier_product = Source{[Schema="retail",Item="bridge_supplier_product"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_bridge_supplier_product,{"retail.dim_product", "retail.dim_supplier"})
 				in

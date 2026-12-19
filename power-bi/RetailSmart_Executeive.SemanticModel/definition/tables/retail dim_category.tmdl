@@ -30,7 +30,7 @@ table 'retail dim_category'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_dim_category = Source{[Schema="retail",Item="dim_category"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_dim_category,{"retail.dim_product"})
 				in
@@ -38,5 +38,5 @@ table 'retail dim_category'
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

@@ -140,7 +140,7 @@ table 'retail fact_purchase_order'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_fact_purchase_order = Source{[Schema="retail",Item="fact_purchase_order"]}[Data]
 				in
 				    retail_fact_purchase_order

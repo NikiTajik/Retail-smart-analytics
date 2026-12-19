@@ -180,7 +180,7 @@ table 'retail fact_inbound_shipment'
 		mode: import
 		source =
 				let
-				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    Source = PostgreSQL.Database("pg-265eaee3-retailsmart-analytics.c.aivencloud.com:20285", "retailsmart_dw"),
 				    retail_fact_inbound_shipment = Source{[Schema="retail",Item="fact_inbound_shipment"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(retail_fact_inbound_shipment,{"shipment_key", "retail.dim_carrier", "retail.dim_date", "retail.dim_supplier", "retail.dim_warehouse", "retail.fact_warehouse_operations"})
 				in
