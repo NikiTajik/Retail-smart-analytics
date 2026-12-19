@@ -1,252 +1,157 @@
 # Supplier Performance & Risk Analytics
 
-## Dashboard Overview
+## 1. Business Objective
 
-![Supplier Performance Dashboard](../power-bi/Supplier%20Performance%20%26%20risk%20Analytics2.jpg)
+This interactive Power BI dashboard evaluates supplier 
+performance across the RetailSmart supply chain to identify 
+procurement inefficiencies, delivery risks, outstanding 
+orders, and opportunities for operational improvement.
 
-## Business Objective
+The objective is to transform procurement data into 
+actionable business insights that support supplier 
+management and strategic decision-making.
 
-Evaluate supplier performance, identify operational risks, improve delivery reliability, reduce procurement and transportation costs, and prevent inventory shortages across the RetailSmart supply chain.
+## 2. Dashboard Preview
 
-## Key Performance Indicators
+![Supplier Performance & Risk Analytics](Supplier%20Performance%20%26%20risk%20Analytics2.webp)
 
-| KPI | Current Performance |
+## 3. Key Performance Indicators
+
+| KPI | Result |
 |---|---:|
 | Total Suppliers | 200 |
-| Total Purchase Order Value | $684.57M |
+| Total Purchase Cost | $684.57M |
 | On-Time Delivery Rate | 30.02% |
-| Average Delay per Late Shipment | 50.77 hours |
+| Average Delivery Delay | 50.77 Hours |
 | Order Fulfillment Rate | 98.43% |
-| Outstanding Quantity | 177,000 units |
-| Shipping Cost Variance | $383,823.24 |
+| Outstanding Quantity | 177K Units |
+| Total Shipping Cost Variance | $383,823.24 |
 
----
+## 4. Key Business Insights
 
-## Business Problems, Insights & Recommended Actions
+### 4.1. Poor Delivery Reliability
 
-Click each business problem to explore the supporting evidence, business impact, and recommended actions.
+Despite a strong order fulfillment rate of 98.43%, 
+only 30.02% of deliveries are completed on time.
 
-<details>
-<summary><b>Problem 1 — Poor On-Time Delivery Performance</b></summary>
+This indicates that suppliers generally fulfill orders, 
+but delivery reliability remains a significant 
+operational challenge.
 
-### Dashboard Evidence
+Potential business risks include:
 
-- Only 30.02% of eligible delivered shipments arrived on time.
-- Approximately 69.98% arrived late.
-- Late shipments experienced an average delay of 50.77 hours.
-
-### Business Insight
-
-Although suppliers fulfill most ordered quantities, delivery reliability remains a significant operational concern.
-
-### Business Impact
-
-- Potential inventory shortages
-- Lost sales opportunities
-- Increased safety stock requirements
-- Disruption to replenishment schedules
+- Inventory shortages
+- Stockouts
+- Disrupted replenishment schedules
+- Increased operational costs
 - Reduced customer satisfaction
 
-### Recommended Actions
+### 4.2. Supplier Spending Concentration
 
-- Conduct root cause analysis of delivery delays.
-- Evaluate supplier, carrier, and warehouse performance.
-- Establish delivery performance targets.
-- Review supplier service-level agreements.
-- Monitor delivery performance regularly.
+Shea Group and Williamson and Sons represent the two 
+largest suppliers by purchase cost.
 
-</details>
-
-<details>
-<summary><b>Problem 2 — Outstanding Purchase Orders</b></summary>
-
-### Dashboard Evidence
-
-- Order fulfillment rate: 98.43%.
-- Outstanding quantity: approximately 177,000 units.
-- Armstrong-Andrews alone has 5,550 outstanding units.
-
-### Business Insight
-
-A high overall fulfillment rate can hide significant shortages at the supplier or product level.
-
-### Business Impact
-
-- Potential product stockouts
-- Lost revenue opportunities
-- Replenishment disruptions
-- Increased emergency purchasing costs
-
-### Recommended Actions
-
-- Identify outstanding high-demand products.
-- Connect purchasing, sales, and inventory data.
-- Prioritize overdue open purchase orders.
-- Investigate partially fulfilled and cancelled orders.
-- Consider alternative sourcing when necessary.
-
-</details>
-
-<details>
-<summary><b>Problem 3 — Supplier Dependency and Operational Risk</b></summary>
-
-### Dashboard Evidence
-
-Williamson and Sons appears among suppliers with high purchase value and high outstanding quantities.
-
-Armstrong-Andrews demonstrates the following performance:
-
-| KPI | Performance |
+| Supplier | Purchase Cost |
 |---|---:|
-| Purchase Order Value | $997,969.90 |
-| Fulfillment Rate | 90.16% |
-| On-Time Delivery Rate | 19.23% |
-| Average Delay | 55.62 hours |
-| Outstanding Quantity | 5,550 units |
+| Shea Group | $47.30M |
+| Williamson and Sons | $39.92M |
 
-### Business Insight
+Together, these suppliers account for approximately 
+12.74% of total procurement spending.
 
-Suppliers with high purchasing importance and weak operational performance require additional investigation and risk management.
+Their high purchasing volumes make their operational 
+performance particularly important to RetailSmart.
 
-### Business Impact
+### 4.3. Outstanding Order Risk
 
-- Supply chain disruption exposure
-- Dependency on underperforming suppliers
-- Potential inventory shortages
-- Reduced operational flexibility
+Approximately 177,000 units remain outstanding.
 
-### Recommended Actions
+The suppliers with the highest outstanding quantities 
+include:
 
-- Calculate supplier share of total purchase value.
-- Evaluate supplier reliability and capacity.
-- Review supplier contracts and commitments.
-- Identify qualified alternative suppliers.
-- Consider dual sourcing for critical products.
+| Supplier | Outstanding Quantity |
+|---|---:|
+| Shea Group | 7,200 |
+| Williamson and Sons | 6,400 |
+| Lopez, Robinson and Washington | 5,640 |
+| Armstrong-Andrews | 5,550 |
+| Callahan and Sons | 5,450 |
 
-</details>
+These five suppliers account for 30,240 outstanding 
+units, approximately 17.1% of the total.
 
-<details>
-<summary><b>Problem 4 — Excess Transportation Costs</b></summary>
+High outstanding quantities may create inventory 
+availability and replenishment risks.
 
-### Dashboard Evidence
+### 4.4. High-Risk Supplier Identification
 
-- Total shipping cost variance: $383,823.24.
-- Armstrong-Andrews shipping cost variance: $1,915.19.
+| Supplier | On-Time Delivery | Average Delay | Outstanding Qty |
+|---|---:|---:|---:|
+| Shea Group | 36.17% | 70.10 H | 7,200 |
+| Williamson and Sons | 26.00% | 39.46 H | 6,400 |
+| Armstrong-Andrews | 19.23% | 55.62 H | 5,550 |
+| Callahan and Sons | 25.86% | 49.37 H | 5,450 |
 
-### Business Insight
+Armstrong-Andrews deserves particular attention because 
+of its low on-time delivery rate, substantial outstanding 
+quantity, and extended average delivery delay.
 
-If shipping cost variance is defined as actual cost minus planned cost, the positive variance indicates transportation spending above budget.
+Shea Group also represents a significant operational 
+exposure due to its high procurement spending, largest 
+outstanding quantity, and average delay of 70.10 hours.
 
-### Business Impact
+### 4.5. Procurement Trend Analysis
 
-- Increased logistics expenses
-- Reduced operational efficiency
-- Potential reduction in profit margins
-- Budget planning challenges
+Monthly purchase order values fluctuate significantly 
+throughout the reporting period.
 
-### Recommended Actions
+Monitoring these fluctuations can support:
 
-- Compare planned and actual shipping costs.
-- Investigate the largest cost variances.
-- Evaluate carrier and transportation route performance.
-- Identify emergency shipping and additional freight charges.
-- Improve transportation planning and cost controls.
+- Procurement planning
+- Budget allocation
+- Supplier capacity planning
+- Inventory replenishment
+- Warehouse resource planning
 
-</details>
+Further analysis is required to determine whether these 
+fluctuations are driven by seasonality, demand changes, 
+or procurement decisions.
 
-<details>
-<summary><b>Problem 5 — Lack of a Consolidated Supplier Risk Score</b></summary>
+## 5. Business Recommendations
 
-### Dashboard Evidence
+- Establish supplier performance scorecards.
+- Prioritize suppliers with low delivery reliability.
+- Investigate the root causes of outstanding orders.
+- Establish supplier-specific delivery targets.
+- Monitor shipping cost variances.
+- Evaluate alternative suppliers to reduce dependency.
+- Develop automated alerts for delayed purchase orders.
+- Implement predictive analytics for supplier risk assessment.
 
-The current dashboard evaluates supplier performance using individual metrics:
+## 6. Business Value
 
-- Purchase order value
-- On-time delivery rate
-- Average delivery delay
-- Order fulfillment rate
-- Outstanding quantity
-- Shipping cost variance
+This dashboard supports data-driven decision-making 
+across procurement and supply chain operations by enabling:
 
-However, these metrics are not yet combined into a consolidated supplier risk score.
+- Early identification of supplier risks
+- Improved inventory availability
+- Stronger supplier accountability
+- Procurement cost optimization
+- Improved delivery reliability
+- More effective supplier negotiations
 
-### Business Impact
+## 7. Technologies
 
-- Difficulty prioritizing supplier improvement actions
-- Inconsistent supplier evaluations
-- Potential delays in identifying high-risk suppliers
-- Limited proactive risk management
-
-### Recommended Actions
-
-Develop a Supplier Risk Score using normalized performance indicators and classify suppliers into three categories:
-
-| Risk Level | Recommended Strategy |
-|---|---|
-| Low Risk | Maintain and monitor supplier relationships |
-| Medium Risk | Investigate and implement improvement plans |
-| High Risk | Prioritize corrective actions and evaluate alternatives |
-
-Include shipment counts and supplier purchasing importance when evaluating risk.
-
-</details>
-
----
-
-## Proposed Performance Improvement Targets
-
-| KPI | Current | Proposed Target |
-|---|---:|---:|
-| On-Time Delivery Rate | 30.02% | 60% |
-| Average Delivery Delay | 50.77 hours | 24 hours |
-| Order Fulfillment Rate | 98.43% | 99% |
-| Outstanding Quantity | 177,000 | 100,000 |
-| Shipping Cost Variance | $383,823 | $250,000 or less |
-
-These preliminary targets require validation against operational capacity, supplier contracts, and business requirements.
+- Microsoft Power BI
+- PostgreSQL
+- SQL
+- DAX
+- Power Query
+- Data Modeling
+- Business Intelligence
+- Supply Chain Analytics
 
 ---
 
-## Analytics Implementation Roadmap
-
-<details>
-<summary><b>Phase 1 — Descriptive Analytics</b></summary>
-
-Identify current supplier performance, purchasing trends, delivery delays, and outstanding orders.
-
-Status: Dashboard developed; KPI and date relationship validation required.
-
-</details>
-
-<details>
-<summary><b>Phase 2 — Diagnostic Analytics</b></summary>
-
-Investigate the underlying causes of delivery delays, outstanding orders, and transportation cost variances.
-
-</details>
-
-<details>
-<summary><b>Phase 3 — Predictive Analytics</b></summary>
-
-Develop and evaluate machine learning models to predict future shipment delays and supplier operational risk.
-
-</details>
-
-<details>
-<summary><b>Phase 4 — Prescriptive Analytics</b></summary>
-
-Recommend supplier selection, sourcing strategies, inventory policies, and transportation improvements based on validated analytical findings.
-
-</details>
-
----
-
-## Conclusion
-
-The primary operational concern identified within RetailSmart is delivery reliability rather than overall order fulfillment capability.
-
-By combining supplier performance monitoring, root cause analysis, risk assessment, and predictive analytics, RetailSmart can support more informed procurement decisions, improve supply chain reliability, and reduce operational costs.
-
----
-
-*This project uses simulated retail data for analytical demonstration purposes. Identified business impacts are potential risks, and recommended improvements have not yet been implemented or validated.*
+Part of the RetailSmart End-to-End Retail Analytics 
+and Data Warehouse Project.
