@@ -34,7 +34,7 @@ and product category profitability.
 - Transaction and sales volume
 - Gross profit margin
 
-[Explore Sales & Profitability Business Insights](Business-Insights/Sales-Profitability-Insights.md)
+
 
 ---
 
