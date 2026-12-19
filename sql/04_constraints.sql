@@ -1,0 +1,132 @@
+-- RetailSmart Analytics | PostgreSQL schema reconstruction
+-- Not-null constraints were already included in table definitions.
+
+BEGIN;
+
+-- Primary keys
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_pkey" PRIMARY KEY (supplier_key, product_key);
+ALTER TABLE retail."dim_carrier" ADD CONSTRAINT "dim_carrier_pkey" PRIMARY KEY (carrier_key);
+ALTER TABLE retail."dim_category" ADD CONSTRAINT "dim_category_pkey" PRIMARY KEY (category_key);
+ALTER TABLE retail."dim_customer" ADD CONSTRAINT "dim_customer_pkey" PRIMARY KEY (customer_key);
+ALTER TABLE retail."dim_date" ADD CONSTRAINT "dim_date_pkey" PRIMARY KEY (date_key);
+ALTER TABLE retail."dim_inventory_movement_type" ADD CONSTRAINT "dim_inventory_movement_type_pkey" PRIMARY KEY (movement_type_key);
+ALTER TABLE retail."dim_product" ADD CONSTRAINT "dim_product_pkey" PRIMARY KEY (product_key);
+ALTER TABLE retail."dim_promotion_reason" ADD CONSTRAINT "dim_promotion_reason_pkey" PRIMARY KEY (promotion_reason_key);
+ALTER TABLE retail."dim_return_reason" ADD CONSTRAINT "dim_return_reason_pkey" PRIMARY KEY (return_reason_key);
+ALTER TABLE retail."dim_store" ADD CONSTRAINT "dim_store_pkey" PRIMARY KEY (store_key);
+ALTER TABLE retail."dim_supplier" ADD CONSTRAINT "dim_supplier_pkey" PRIMARY KEY (supplier_key);
+ALTER TABLE retail."dim_warehouse" ADD CONSTRAINT "dim_warehouse_pkey" PRIMARY KEY (warehouse_key);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_pkey" PRIMARY KEY (shipment_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_pkey" PRIMARY KEY (inventory_movement_key);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_pkey" PRIMARY KEY (inventory_snapshot_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_pkey" PRIMARY KEY (purchase_order_key);
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_pkey" PRIMARY KEY (return_key);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_pkey" PRIMARY KEY (sales_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_pkey" PRIMARY KEY (replenishment_key);
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_pkey" PRIMARY KEY (operation_key);
+
+-- Unique constraints
+ALTER TABLE retail."dim_carrier" ADD CONSTRAINT "dim_carrier_carrier_id_key" UNIQUE (carrier_id);
+ALTER TABLE retail."dim_category" ADD CONSTRAINT "dim_category_category_name_key" UNIQUE (category_name);
+ALTER TABLE retail."dim_customer" ADD CONSTRAINT "dim_customer_customer_id_key" UNIQUE (customer_id);
+ALTER TABLE retail."dim_date" ADD CONSTRAINT "dim_date_full_date_key" UNIQUE (full_date);
+ALTER TABLE retail."dim_inventory_movement_type" ADD CONSTRAINT "dim_inventory_movement_type_movement_type_code_key" UNIQUE (movement_type_code);
+ALTER TABLE retail."dim_product" ADD CONSTRAINT "dim_product_product_id_key" UNIQUE (product_id);
+ALTER TABLE retail."dim_product" ADD CONSTRAINT "dim_product_sku_key" UNIQUE (sku);
+ALTER TABLE retail."dim_promotion_reason" ADD CONSTRAINT "dim_promotion_reason_promotion_reason_code_key" UNIQUE (promotion_reason_code);
+ALTER TABLE retail."dim_promotion_reason" ADD CONSTRAINT "dim_promotion_reason_promotion_reason_name_key" UNIQUE (promotion_reason_name);
+ALTER TABLE retail."dim_return_reason" ADD CONSTRAINT "dim_return_reason_return_reason_code_key" UNIQUE (return_reason_code);
+ALTER TABLE retail."dim_return_reason" ADD CONSTRAINT "dim_return_reason_return_reason_name_key" UNIQUE (return_reason_name);
+ALTER TABLE retail."dim_store" ADD CONSTRAINT "dim_store_store_id_key" UNIQUE (store_id);
+ALTER TABLE retail."dim_supplier" ADD CONSTRAINT "dim_supplier_supplier_id_key" UNIQUE (supplier_id);
+ALTER TABLE retail."dim_warehouse" ADD CONSTRAINT "dim_warehouse_warehouse_id_key" UNIQUE (warehouse_id);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_shipment_id_key" UNIQUE (shipment_id);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_movement_id_key" UNIQUE (movement_id);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_date_key_product_key_store_key_ware_key" UNIQUE NULLS NOT DISTINCT (date_key, product_key, store_key, warehouse_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_purchase_order_id_line_number_key" UNIQUE (purchase_order_id, line_number);
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_return_id_line_number_key" UNIQUE (return_id, line_number);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_transaction_id_line_number_key" UNIQUE (transaction_id, line_number);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_replenishment_id_line_number_key" UNIQUE (replenishment_id, line_number);
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_shipment_key_key" UNIQUE (shipment_key);
+
+-- Check constraints
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_discounted_purchase_price_check" CHECK ((discounted_purchase_price > (0)::numeric));
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_lead_time_days_check" CHECK ((lead_time_days > 0));
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_minimum_order_quantity_check" CHECK ((minimum_order_quantity > 0));
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_unit_purchase_price_check" CHECK ((unit_purchase_price > (0)::numeric));
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_volume_discount_pct_check" CHECK (((volume_discount_pct >= (0)::numeric) AND (volume_discount_pct <= (100)::numeric)));
+ALTER TABLE retail."dim_carrier" ADD CONSTRAINT "chk_carrier_contract_dates" CHECK ((contract_end_date >= contract_start_date));
+ALTER TABLE retail."dim_customer" ADD CONSTRAINT "chk_customer_dates" CHECK ((registration_date >= birth_date));
+ALTER TABLE retail."dim_customer" ADD CONSTRAINT "chk_loyalty_tier" CHECK (((loyalty_tier)::text = ANY ((ARRAY['Bronze'::character varying, 'Silver'::character varying, 'Gold'::character varying, 'Platinum'::character varying])::text[])));
+ALTER TABLE retail."dim_inventory_movement_type" ADD CONSTRAINT "dim_inventory_movement_type_check" CHECK (((((movement_direction)::text = 'IN'::text) AND (quantity_multiplier = 1)) OR (((movement_direction)::text = 'OUT'::text) AND (quantity_multiplier = '-1'::integer))));
+ALTER TABLE retail."dim_inventory_movement_type" ADD CONSTRAINT "dim_inventory_movement_type_movement_direction_check" CHECK (((movement_direction)::text = ANY ((ARRAY['IN'::character varying, 'OUT'::character varying])::text[])));
+ALTER TABLE retail."dim_inventory_movement_type" ADD CONSTRAINT "dim_inventory_movement_type_quantity_multiplier_check" CHECK ((quantity_multiplier = ANY (ARRAY['-1'::integer, 1])));
+ALTER TABLE retail."dim_product" ADD CONSTRAINT "dim_product_shelf_life_days_check" CHECK ((shelf_life_days > 0));
+ALTER TABLE retail."dim_store" ADD CONSTRAINT "dim_store_store_size_sqft_check" CHECK ((store_size_sqft > 0));
+ALTER TABLE retail."dim_supplier" ADD CONSTRAINT "chk_supplier_contract_dates" CHECK ((contract_end_date >= contract_start_date));
+ALTER TABLE retail."dim_supplier" ADD CONSTRAINT "dim_supplier_payment_terms_days_check" CHECK ((payment_terms_days >= 0));
+ALTER TABLE retail."dim_warehouse" ADD CONSTRAINT "dim_warehouse_capacity_sqft_check" CHECK ((capacity_sqft > 0));
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_pallet_count_check" CHECK ((pallet_count > 0));
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_shipment_status_check" CHECK (((shipment_status)::text = ANY ((ARRAY['Scheduled'::character varying, 'In Transit'::character varying, 'Delivered'::character varying, 'Cancelled'::character varying])::text[])));
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_check" CHECK ((((store_key IS NOT NULL) AND (warehouse_key IS NULL)) OR ((store_key IS NULL) AND (warehouse_key IS NOT NULL))));
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_quantity_change_check" CHECK ((quantity_change <> 0));
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_unit_cost_check" CHECK ((unit_cost >= (0)::numeric));
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_check" CHECK ((((store_key IS NOT NULL) AND (warehouse_key IS NULL)) OR ((store_key IS NULL) AND (warehouse_key IS NOT NULL))));
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_on_hand_quantity_check" CHECK ((on_hand_quantity >= 0));
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_check" CHECK ((received_quantity <= ordered_quantity));
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_order_status_check" CHECK (((order_status)::text = ANY ((ARRAY['Pending'::character varying, 'Partial'::character varying, 'Completed'::character varying, 'Cancelled'::character varying])::text[])));
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_ordered_quantity_check" CHECK ((ordered_quantity > 0));
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_received_quantity_check" CHECK ((received_quantity >= 0));
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_unit_purchase_cost_check" CHECK ((unit_purchase_cost >= (0)::numeric));
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_refund_amount_check" CHECK ((refund_amount >= (0)::numeric));
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_return_quantity_check" CHECK ((return_quantity > 0));
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_quantity_check" CHECK ((quantity > 0));
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_check" CHECK (((received_quantity >= 0) AND (shipped_quantity >= received_quantity) AND (requested_quantity >= shipped_quantity)));
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_replenishment_status_check" CHECK (((replenishment_status)::text = ANY ((ARRAY['Pending'::character varying, 'Shipped'::character varying, 'Partial'::character varying, 'Delivered'::character varying, 'Cancelled'::character varying])::text[])));
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_requested_quantity_check" CHECK ((requested_quantity > 0));
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_employee_count_check" CHECK ((employee_count > 0));
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_forklift_count_check" CHECK ((forklift_count >= 0));
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_pallet_count_check" CHECK ((pallet_count > 0));
+
+-- Foreign keys
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."bridge_supplier_product" ADD CONSTRAINT "bridge_supplier_product_supplier_key_fkey" FOREIGN KEY (supplier_key) REFERENCES retail.dim_supplier(supplier_key);
+ALTER TABLE retail."dim_customer" ADD CONSTRAINT "fk_customer_store" FOREIGN KEY (preferred_store_key) REFERENCES retail.dim_store(store_key);
+ALTER TABLE retail."dim_product" ADD CONSTRAINT "fk_product_category" FOREIGN KEY (category_key) REFERENCES retail.dim_category(category_key);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_carrier_key_fkey" FOREIGN KEY (carrier_key) REFERENCES retail.dim_carrier(carrier_key);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_ship_date_key_fkey" FOREIGN KEY (ship_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_supplier_key_fkey" FOREIGN KEY (supplier_key) REFERENCES retail.dim_supplier(supplier_key);
+ALTER TABLE retail."fact_inbound_shipment" ADD CONSTRAINT "fact_inbound_shipment_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_date_key_fkey" FOREIGN KEY (date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_movement_type_key_fkey" FOREIGN KEY (movement_type_key) REFERENCES retail.dim_inventory_movement_type(movement_type_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_store_key_fkey" FOREIGN KEY (store_key) REFERENCES retail.dim_store(store_key);
+ALTER TABLE retail."fact_inventory_movement" ADD CONSTRAINT "fact_inventory_movement_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_date_key_fkey" FOREIGN KEY (date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_store_key_fkey" FOREIGN KEY (store_key) REFERENCES retail.dim_store(store_key);
+ALTER TABLE retail."fact_inventory_snapshot" ADD CONSTRAINT "fact_inventory_snapshot_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_actual_delivery_date_key_fkey" FOREIGN KEY (actual_delivery_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_expected_delivery_date_key_fkey" FOREIGN KEY (expected_delivery_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_order_date_key_fkey" FOREIGN KEY (order_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_supplier_key_fkey" FOREIGN KEY (supplier_key) REFERENCES retail.dim_supplier(supplier_key);
+ALTER TABLE retail."fact_purchase_order" ADD CONSTRAINT "fact_purchase_order_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_date_key_fkey" FOREIGN KEY (date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_return_reason_key_fkey" FOREIGN KEY (return_reason_key) REFERENCES retail.dim_return_reason(return_reason_key);
+ALTER TABLE retail."fact_returns" ADD CONSTRAINT "fact_returns_sales_key_fkey" FOREIGN KEY (sales_key) REFERENCES retail.fact_sales(sales_key);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_customer_key_fkey" FOREIGN KEY (customer_key) REFERENCES retail.dim_customer(customer_key);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_date_key_fkey" FOREIGN KEY (date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."fact_sales" ADD CONSTRAINT "fact_sales_store_key_fkey" FOREIGN KEY (store_key) REFERENCES retail.dim_store(store_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_actual_delivery_date_key_fkey" FOREIGN KEY (actual_delivery_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_expected_delivery_date_key_fkey" FOREIGN KEY (expected_delivery_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_product_key_fkey" FOREIGN KEY (product_key) REFERENCES retail.dim_product(product_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_request_date_key_fkey" FOREIGN KEY (request_date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_store_key_fkey" FOREIGN KEY (store_key) REFERENCES retail.dim_store(store_key);
+ALTER TABLE retail."fact_store_replenishment" ADD CONSTRAINT "fact_store_replenishment_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_date_key_fkey" FOREIGN KEY (date_key) REFERENCES retail.dim_date(date_key);
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_shipment_key_fkey" FOREIGN KEY (shipment_key) REFERENCES retail.fact_inbound_shipment(shipment_key);
+ALTER TABLE retail."fact_warehouse_operations" ADD CONSTRAINT "fact_warehouse_operations_warehouse_key_fkey" FOREIGN KEY (warehouse_key) REFERENCES retail.dim_warehouse(warehouse_key);
+
+COMMIT;
