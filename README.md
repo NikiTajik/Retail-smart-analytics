@@ -62,6 +62,21 @@ flowchart LR
     style H fill:#15803d,color:#fff
 ```
 
+## Power BI Semantic Model
+
+RetailSmart uses a dimensional data model consisting of 8 fact tables, 11 dimension tables, and 1 bridge table.
+
+The Power BI semantic model contains 38 business relationships, including 32 active and 6 inactive relationships.
+
+### Table Relationship Matrix
+
+![RetailSmart Relationship Map](power-bi/RetailSmart_Relationship_Map.png)
+
+### Detailed Entity Relationship Diagram (ERD)
+
+[View the detailed RetailSmart Semantic Model ERD](power-bi/RetailSmart_Semantic_Model_ERD.png)
+
+
 ## Business KPIs
 
 | Business Metric | Analytical Purpose |
