@@ -41,14 +41,23 @@ Explore the [Power BI documentation](power-bi/) for the semantic model, DAX meas
 ## Project Architecture
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Simulated Retail Data] --> B[Python ETL]
     B --> C[PostgreSQL Data Warehouse]
-    C --> D[Data Quality and Validation]
+    C --> D[Data Quality & Validation]
     D --> E[Power BI Semantic Model]
-    E --> F[DAX Measures and KPIs]
+    E --> F[DAX Measures & KPIs]
     F --> G[Executive Dashboard]
     G --> H[Business Insights]
+
+    style A fill:#64748b,color:#fff
+    style B fill:#3776AB,color:#fff
+    style C fill:#4169E1,color:#fff
+    style D fill:#0f766e,color:#fff
+    style E fill:#F2C811,color:#000
+    style F fill:#d97706,color:#fff
+    style G fill:#7c3aed,color:#fff
+    style H fill:#15803d,color:#fff
 ```
 
 ## Business KPIs
