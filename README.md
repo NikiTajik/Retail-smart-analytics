@@ -1,54 +1,45 @@
-# Retail Smart | End-to-End Retail Analytics
-## Executive Dashboard Preview
+# RetailSmart | End-to-End Retail & Supply Chain Analytics
 
-![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
+An end-to-end analytics project simulating retail and
+supply chain operations, from procurement and inventory
+management to sales performance and executive reporting.
+
 ## Project Overview
 
-Retail Smart is an end-to-end retail analytics and business intelligence project designed to transform complex retail data into actionable business insights.
-
-The project integrates data warehousing, data engineering, SQL, Python, and Power BI to support data-driven decision-making.
-
-## Business Objectives
-
-- Monitor sales and profitability performance.
-- Analyze revenue growth and year-over-year trends.
-- Evaluate store and product category performance.
-- Optimize inventory management.
-- Monitor warehouse and supply chain operations.
-- Support executive decision-making through interactive dashboards.
+RetailSmart demonstrates how raw retail data can be
+transformed into structured, actionable business insights
+using Python, PostgreSQL, and Power BI.
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| PostgreSQL | Cloud Data Warehouse |
-| Aiven | Cloud Database Hosting |
-| SQL | Data Transformation and Analysis |
-| Python | Data Generation and Validation |
-| Google Colab | Development Environment |
-| Power BI | Business Intelligence and Visualization |
-| DAX | Business Metrics and KPI Calculations |
-| GitHub | Version Control and Documentation |
+- Python
+- SQL / PostgreSQL
+- Power BI
+- DAX
+- Google Colab
+- Aiven Cloud
+- Git & GitHub
 
-## Data Warehouse
+## Project Architecture
 
-- 20 database tables
-- Over 150,000 records
-- 20 retail stores
-- 3 warehouses
-- Over 5,000 products
+Data Generation → Python ETL → PostgreSQL Data Warehouse
+→ Data Validation → Power BI → Business Insights
+
+## Project Highlights
+
+- 20 relational database tables
+- 150,000+ records in the data warehouse validation
+- 8 Python notebooks
+- 13 SQL business views
 - Dimensional data modeling
-- Fact and dimension tables
+- Referential integrity and reconciliation checks
+- Executive sales and profitability dashboard
 
-## Data Quality and Validation
+## Executive Dashboard
 
-- Referential integrity: 39/39 checks passed
-- Data reconciliation: 26/26 checks passed
-- Data consistency and validation
+![Sales and Profitability Dashboard](power-bi/Sales-Profitability-Dashboard.png)
 
-## Power BI Dashboards
-
-### 1. Sales & Profitability Analytics
+## Business KPIs
 
 - Total Net Sales
 - Total Gross Profit
@@ -57,26 +48,34 @@ The project integrates data warehousing, data engineering, SQL, Python, and Powe
 - Total Units Sold
 - Total Transactions
 - Year-over-Year Sales Growth
-- Monthly Revenue Performance
-- Store and Category Performance
 
-### Planned Dashboards
+## Business Areas
 
-- Inventory Analytics
-- Supply Chain Analytics
-- Warehouse Operations Analytics
-- Executive Performance Overview
+- Product and Supplier Management
+- Procurement and Purchase Orders
+- Transportation and Inbound Shipments
+- Warehouse Operations
+- Inventory and Store Replenishment
+- Sales, Returns and Profitability
+- Data Quality and Validation
 
-## Project Status
+## Repository Structure
 
-In Progress — Sales and Profitability Dashboard developed.
+| Folder | Description |
+|---|---|
+| [Python](python/) | Data generation, ETL and validation |
+| [SQL](sql/) | Database schema, constraints and analytical views |
+| [Power BI](power-bi/) | Dashboard, semantic model and DAX measures |
 
-## Dataset
+## Data Privacy
 
-This project uses synthetic retail data for analytical and portfolio demonstration purposes.
+This project uses simulated retail data for educational
+and portfolio purposes. Public-facing project files use
+placeholder database connection settings.
 
 ## Author
 
 **Niki Tajik**
 
-Data Analytics | Business Intelligence | SQL | Python | Power BI
+Data Analytics | Business Intelligence |
+Retail & Supply Chain Analytics
