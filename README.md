@@ -1,4 +1,4 @@
-# RetailSmart | End-to-End Retail & Supply Chain Analytics
+### [RetailSmart — End-to-End Retail Analytics](https://github.com/NikiTajik/Retail-smart-analytics)
 
 An end-to-end analytics project simulating retail and
 supply chain operations, from procurement and inventory
