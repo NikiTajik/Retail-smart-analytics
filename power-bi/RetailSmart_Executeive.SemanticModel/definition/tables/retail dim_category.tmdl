@@ -1,0 +1,42 @@
+table 'retail dim_category'
+	lineageTag: 6e7c36ec-d4a6-48d0-9bd6-955c1b3999c2
+
+	column category_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a8d89676-4d9b-4bf4-855c-67cacd69ac5b
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: c1a3ff03-7767-4e02-b974-d3cc68d9a56d
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_description
+		dataType: string
+		lineageTag: 6df5c061-4cdc-454c-86b5-7d574bed3ffd
+		summarizeBy: none
+		sourceColumn: category_description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_category' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_category = Source{[Schema="retail",Item="dim_category"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_category,{"retail.dim_product"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

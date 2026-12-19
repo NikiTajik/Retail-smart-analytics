@@ -1,0 +1,132 @@
+table 'retail dim_supplier'
+	lineageTag: 2d461b6a-b9f8-495f-8ad7-39c78e829c71
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f6e31378-9d94-4c34-a86a-4f763da7f005
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 91236d69-2e51-451a-a2f4-60c70e4b2d9a
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: f743571d-26ff-4475-a0c0-935cfb397081
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_type
+		dataType: string
+		lineageTag: ff41486e-a08a-4ba6-9f2e-9d37fd8df345
+		summarizeBy: none
+		sourceColumn: supplier_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 0430e483-7584-4006-9599-f2c4ccf89dd3
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: 7725701d-2b54-4a0d-b26d-8e27286a33ab
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 66fa9f43-3152-4038-99f3-5c3a928ee609
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_email
+		dataType: string
+		lineageTag: 3d81f5dd-74e4-4033-8289-e269ef387fec
+		summarizeBy: none
+		sourceColumn: contact_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 429e0a3b-ea8e-4715-8bd2-d8bd5de1c0fc
+		summarizeBy: none
+		sourceColumn: contract_start_date
+
+		variation Variation
+			isDefault
+			relationship: 022fd667-01ca-4d69-9519-16f6f8d48216
+			defaultHierarchy: LocalDateTable_be6f413e-b148-47d5-b211-b51d639065e0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contract_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f65f58b-b6ed-4f61-ae19-5c1c88cda3a2
+		summarizeBy: none
+		sourceColumn: contract_end_date
+
+		variation Variation
+			isDefault
+			relationship: 6deb82d1-1bf9-4959-9619-a89fdd265d7e
+			defaultHierarchy: LocalDateTable_01b46066-358f-4789-aad2-a006656d0344.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_terms_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 573b1784-0774-4d9b-9a16-324593d45386
+		summarizeBy: sum
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 18ce8ff4-5db8-4573-92b9-3336e0b261f8
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_supplier' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_supplier = Source{[Schema="retail",Item="dim_supplier"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_supplier,{"retail.bridge_supplier_product", "retail.fact_inbound_shipment", "retail.fact_purchase_order"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

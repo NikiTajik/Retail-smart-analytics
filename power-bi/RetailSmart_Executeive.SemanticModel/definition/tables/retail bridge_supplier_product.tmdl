@@ -1,0 +1,91 @@
+table 'retail bridge_supplier_product'
+	lineageTag: 98f7a48e-de2a-4f67-b649-073e32c0265a
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e4a88147-56fc-4900-87e7-ef4a2b093570
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 04405827-bf8c-45d7-96fd-c36a78d9dc7a
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column minimum_order_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 94060c2e-7f26-4c8c-a52a-503792cb30d1
+		summarizeBy: sum
+		sourceColumn: minimum_order_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_purchase_price
+		dataType: double
+		lineageTag: 9ac8f793-765a-45fe-9edf-e4469b1cf853
+		summarizeBy: sum
+		sourceColumn: unit_purchase_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_discount_pct
+		dataType: double
+		lineageTag: c6297f84-812b-4007-91b8-859bbe00b0b4
+		summarizeBy: sum
+		sourceColumn: volume_discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discounted_purchase_price
+		dataType: double
+		lineageTag: 18d0e0e8-171d-4fca-8575-f4061b6f97d5
+		summarizeBy: sum
+		sourceColumn: discounted_purchase_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 93ad7540-947f-421a-aa0a-34961a865c2d
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_status
+		dataType: string
+		lineageTag: 7ae1a12d-5a66-48f3-946d-4c5eb3402620
+		summarizeBy: none
+		sourceColumn: contract_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail bridge_supplier_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_bridge_supplier_product = Source{[Schema="retail",Item="bridge_supplier_product"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_bridge_supplier_product,{"retail.dim_product", "retail.dim_supplier"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

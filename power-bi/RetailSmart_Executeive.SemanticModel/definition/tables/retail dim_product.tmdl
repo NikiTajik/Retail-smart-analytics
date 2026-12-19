@@ -1,0 +1,102 @@
+table 'retail dim_product'
+	lineageTag: 7509ceaa-2795-4c3d-9ae3-831af7832faf
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ba280955-75ea-4e98-b3ff-a8d6a9d31698
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 02540681-96ee-47a0-bff1-41e362ff1b77
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 25370a22-9cc7-4733-9672-bf68a29fcb45
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: cd7dd170-961b-4b3e-8ede-d32da36c78d2
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f9c31058-9c8f-4187-8c6c-9bc5ded36ccd
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 1b10c348-a395-426c-bdfe-d33503e72843
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_of_measure
+		dataType: string
+		lineageTag: 35e5bcdd-aae6-40bc-a297-9d57e3bc699d
+		summarizeBy: none
+		sourceColumn: unit_of_measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_perishable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 46f81deb-96fb-40c6-a1bb-c9fe121d010a
+		summarizeBy: none
+		sourceColumn: is_perishable
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c8e04aa-ea65-48ac-88c2-909010c3c426
+		summarizeBy: sum
+		sourceColumn: shelf_life_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e035215-b3ea-46e3-b349-1048d0a3b184
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_product = Source{[Schema="retail",Item="dim_product"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_product,{"retail.fact_store_replenishment", "retail.fact_sales", "retail.fact_purchase_order", "retail.fact_inventory_snapshot", "retail.fact_inventory_movement", "retail.dim_category", "retail.bridge_supplier_product"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

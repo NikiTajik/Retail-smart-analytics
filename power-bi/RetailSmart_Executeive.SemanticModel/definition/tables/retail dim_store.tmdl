@@ -1,0 +1,116 @@
+table 'retail dim_store'
+	lineageTag: f5a9c692-b933-47bb-b2ee-5384253767ff
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 620985ff-0c33-4aff-95b6-ac08dc2e5201
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 6119b7ef-4ad4-4aa3-b67f-6f882eb8f033
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 02042327-bf69-4eb5-aee6-f7b2f854b1c1
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: aed1608c-9dce-42b8-aaf6-fc0c8bfff1c3
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: edae538e-b7bc-460e-a60f-11c24c6c81da
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: a139f8c1-cffb-4ff0-a6e9-c5cf5c10f2a4
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 8c29d6c1-fb62-4ad7-930a-3bfcf7fe6307
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 98af033c-d37b-4b55-a6eb-a2cd4fd4f62a
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_size_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: d1a4c050-44c4-40e0-9766-fa5ce166a788
+		summarizeBy: sum
+		sourceColumn: store_size_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 37a07126-3bcb-4548-a11f-9e6988cdf9c8
+		summarizeBy: none
+		sourceColumn: opening_date
+
+		variation Variation
+			isDefault
+			relationship: bd481f35-04f4-4751-9b14-61f5aab8a9c4
+			defaultHierarchy: LocalDateTable_24e238d7-c875-4299-ba6e-899ae341f458.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 97bf5488-634b-42a3-97b7-f2836086fa66
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_store' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_store = Source{[Schema="retail",Item="dim_store"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_store,{"retail.fact_inventory_movement", "retail.fact_store_replenishment"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

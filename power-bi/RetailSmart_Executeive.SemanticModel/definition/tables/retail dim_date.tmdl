@@ -1,0 +1,155 @@
+table 'retail dim_date'
+	lineageTag: dcaee143-df0d-45ce-80ac-e3c8ba8d4273
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4868460e-343e-4c8d-9141-57f7cde9c001
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93c07b81-62b7-4bbf-bc02-b47caafc939b
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: b0e875c2-4547-4126-9cf2-f5ce27c903f8
+			defaultHierarchy: LocalDateTable_70e139c3-9581-4e88-8a27-df6bdd779db4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: ae168105-05c2-484e-8149-2e7a6c3fc0ee
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: ad91463f-1884-4eea-b7aa-7d062f4de36a
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 489f9c87-fa6d-4fd5-b77b-95c83babc54c
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e7abc4-fb84-4375-a909-63106a55da70
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 12a0b4dd-f956-4371-8bf2-afa7c8aa1095
+		summarizeBy: sum
+		sourceColumn: iso_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 285a50f6-9030-4938-9268-f8a7cbca428c
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: dc526796-be7f-48c6-9dee-460bd7732886
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 44c60bba-bae5-46e9-bff1-8ce56a2676d2
+		summarizeBy: sum
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 01b8f590-1d18-4872-99d9-2c02f4a584ba
+		summarizeBy: sum
+		sourceColumn: year_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 44c6c9f2-5360-4d08-96de-aebae6000709
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: 7036e81f-5de4-48d0-b73b-f09b2c49d121
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f23ec41c-90a2-43cb-9528-c05a22aca16b
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: 455e3cf3-f179-40d9-8a70-95a05ead8296
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_date = Source{[Schema="retail",Item="dim_date"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_date,{"retail.fact_warehouse_operations", "retail.fact_store_replenishment(date_key) 3", "retail.fact_store_replenishment(date_key) 2", "retail.fact_store_replenishment(date_key)", "retail.fact_returns", "retail.fact_sales", "retail.fact_purchase_order(date_key) 3", "retail.fact_purchase_order(date_key) 2", "retail.fact_purchase_order(date_key)", "retail.fact_inbound_shipment", "retail.fact_inventory_movement", "retail.fact_inventory_snapshot"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

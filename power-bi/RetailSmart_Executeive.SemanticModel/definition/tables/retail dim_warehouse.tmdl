@@ -1,0 +1,101 @@
+table 'retail dim_warehouse'
+	lineageTag: 415947d9-5c4f-4862-9848-309193dbbc47
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d1eadcb-7a54-4758-bf0d-dfde74e93751
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 325e09bc-8456-498e-87a3-2a58b8d64ef1
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_name
+		dataType: string
+		lineageTag: 9ee631f7-5685-4dbe-a6e2-aed2d2afb247
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_type
+		dataType: string
+		lineageTag: 0ed2f05e-cd6d-40fe-af7f-cecb242d3060
+		summarizeBy: none
+		sourceColumn: warehouse_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 634efd9c-97fc-4603-876d-67b9380da833
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: f363f9a7-9ac9-43db-8e05-94f52ac51f6b
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b8686afd-b9a5-41e0-b8df-7975f78fb42b
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: 007cb0e7-e1a2-48b1-81bb-8ed7e4e6bf58
+		summarizeBy: sum
+		sourceColumn: capacity_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_cold_storage
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ea66f2d3-cfca-41a0-b130-2f2ff5cb9331
+		summarizeBy: none
+		sourceColumn: has_cold_storage
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ae22051d-11d1-4f04-9bb3-07ae10752c5a
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_warehouse' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_warehouse = Source{[Schema="retail",Item="dim_warehouse"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_warehouse,{"retail.fact_inventory_snapshot", "retail.fact_purchase_order", "retail.fact_store_replenishment", "retail.fact_warehouse_operations", "retail.fact_inbound_shipment", "retail.fact_inventory_movement"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

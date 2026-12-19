@@ -1,0 +1,192 @@
+table 'retail fact_inbound_shipment'
+	lineageTag: c3525ae5-d1b7-4649-a406-cd13e6d70f26
+
+	column shipment_id
+		dataType: string
+		lineageTag: d01b07f4-cecf-4f56-ad02-4417b5fa596e
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a333266-d189-435c-aaa0-0016887f645c
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 54484fce-c117-411c-925a-240d2e78de6b
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: eeaf1b51-bc82-4020-b0de-517aac82d490
+		summarizeBy: none
+		sourceColumn: ship_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_departure
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0d61555d-e989-4777-979d-451cb8cb71b3
+		summarizeBy: none
+		sourceColumn: planned_departure
+
+		variation Variation
+			isDefault
+			relationship: 56fce8ae-f6a5-4078-a118-3c7fc960759e
+			defaultHierarchy: LocalDateTable_ad184ebf-210e-4a17-9808-135d61f0e9e0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_departure
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2d0e25cd-00c0-4ee3-8a40-2e901455ce6e
+		summarizeBy: none
+		sourceColumn: actual_departure
+
+		variation Variation
+			isDefault
+			relationship: 9e39ce42-4df3-4ae3-8708-ffe627685aa3
+			defaultHierarchy: LocalDateTable_86a74e9e-5d84-4955-8382-2936cb75c1d3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_arrival
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0277fafe-fd23-4305-ae64-435f64be531a
+		summarizeBy: none
+		sourceColumn: planned_arrival
+
+		variation Variation
+			isDefault
+			relationship: a6887ca4-fade-4057-8821-f806a9077d7d
+			defaultHierarchy: LocalDateTable_3ddae8aa-b434-4e5d-a1d6-59f61465d6bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_arrival
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 364b30aa-debb-454a-8e9a-cc2cf3c0fee2
+		summarizeBy: none
+		sourceColumn: actual_arrival
+
+		variation Variation
+			isDefault
+			relationship: 86109b83-d4aa-46f6-b41b-15dc51fe7187
+			defaultHierarchy: LocalDateTable_51c3f6eb-a21b-40c7-a2f3-8e789ca5e6e7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column pallet_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 774cb8a4-19e3-4a26-b673-da4118d2d7a4
+		summarizeBy: sum
+		sourceColumn: pallet_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_shipping_cost
+		dataType: double
+		lineageTag: 9c2b9cf7-9322-420f-8f91-947a997d2cf1
+		summarizeBy: sum
+		sourceColumn: planned_shipping_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_shipping_cost
+		dataType: double
+		lineageTag: d8073e15-a6ce-4201-8786-627b08fc2723
+		summarizeBy: sum
+		sourceColumn: actual_shipping_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay_penalty
+		dataType: double
+		lineageTag: 6391604e-7264-4c30-b2cf-bac941517841
+		summarizeBy: sum
+		sourceColumn: delay_penalty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipping_cost_variance
+		dataType: double
+		lineageTag: 64a931b1-9b4a-401d-90cc-b723d914375a
+		summarizeBy: sum
+		sourceColumn: shipping_cost_variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_delay_minutes
+		dataType: double
+		lineageTag: 72310f69-c47d-4cbc-924a-5ad5ffcb7c6e
+		summarizeBy: sum
+		sourceColumn: delivery_delay_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipment_status
+		dataType: string
+		lineageTag: 5d54ad72-fd28-4aa3-bd9f-6cb66bd5ba60
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 85ad19f0-528d-4aa3-a9bf-48489d9ab33c
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_id
+		dataType: string
+		lineageTag: cb1a8214-8ffe-459e-8c0f-d10ad796e09b
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_inbound_shipment' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_inbound_shipment = Source{[Schema="retail",Item="fact_inbound_shipment"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_inbound_shipment,{"shipment_key", "retail.dim_carrier", "retail.dim_date", "retail.dim_supplier", "retail.dim_warehouse", "retail.fact_warehouse_operations"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

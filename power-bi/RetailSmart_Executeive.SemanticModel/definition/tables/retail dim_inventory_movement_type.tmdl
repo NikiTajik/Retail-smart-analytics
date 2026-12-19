@@ -1,0 +1,75 @@
+table 'retail dim_inventory_movement_type'
+	lineageTag: 54052119-2f3a-4ac0-96af-27ef0ef86fe1
+
+	column movement_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f263cee-3622-4b7f-8b2a-e91cf32c1c4b
+		summarizeBy: none
+		sourceColumn: movement_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_type_code
+		dataType: string
+		lineageTag: 2c37c17c-7f40-4ba3-892a-8861d2192e20
+		summarizeBy: none
+		sourceColumn: movement_type_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_type_name
+		dataType: string
+		lineageTag: 47745d58-a12f-49f3-9951-db4eb46b892e
+		summarizeBy: none
+		sourceColumn: movement_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_category
+		dataType: string
+		lineageTag: bdd52962-2e24-4eef-9404-6f309df69943
+		summarizeBy: none
+		sourceColumn: movement_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_direction
+		dataType: string
+		lineageTag: 99a885b2-10d2-4da9-b159-ba0323a3823f
+		summarizeBy: none
+		sourceColumn: movement_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_multiplier
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fb0d80f-5d38-413d-920f-edc5aeddd588
+		summarizeBy: none
+		sourceColumn: quantity_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e3e52941-59e0-469e-bad8-64ae4d24b8d1
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_inventory_movement_type' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_inventory_movement_type = Source{[Schema="retail",Item="dim_inventory_movement_type"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_inventory_movement_type,{"retail.fact_inventory_movement"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

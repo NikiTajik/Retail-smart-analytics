@@ -1,0 +1,151 @@
+table 'retail fact_store_replenishment'
+	lineageTag: 7a5b1ccf-a07e-4b1b-8b0a-0412eab67a71
+
+	column replenishment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ff646538-e117-4352-b4d3-78f89d28939f
+		summarizeBy: sum
+		sourceColumn: replenishment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column replenishment_id
+		dataType: string
+		lineageTag: f29314ff-36dd-4ae7-8fda-97bacf2d8261
+		summarizeBy: none
+		sourceColumn: replenishment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c1bd11e-8c25-4cc6-900d-45146e66ce03
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a20ac5-9a48-4de3-9b34-a7c10cc240ae
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a6189135-91a2-4700-a005-89fe2dca29ab
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5efcd97a-665b-4c53-81f2-5c7fd6dd22a4
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 567f3935-838b-4028-bdaa-b3822d089f08
+		summarizeBy: sum
+		sourceColumn: request_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b982c5f1-716a-436d-87bc-69e4983d2e8d
+		summarizeBy: sum
+		sourceColumn: expected_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cbcf8f3d-d902-42c7-86b7-05b47f275b33
+		summarizeBy: none
+		sourceColumn: actual_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a09495d-c38d-42e2-a508-3e2b8386ef08
+		summarizeBy: sum
+		sourceColumn: requested_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 85140c65-2d9f-4076-b000-58ba10bcee01
+		summarizeBy: sum
+		sourceColumn: shipped_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 7235eb4d-b994-4b0f-bb7c-06b1971f1225
+		summarizeBy: sum
+		sourceColumn: received_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column transportation_cost
+		dataType: double
+		lineageTag: 102127ed-7dd4-4a18-abc9-54b1edca0ebb
+		summarizeBy: sum
+		sourceColumn: transportation_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column replenishment_status
+		dataType: string
+		lineageTag: d7ed0cdf-146c-451f-9f90-64357c1cc081
+		summarizeBy: none
+		sourceColumn: replenishment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column outstanding_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 96dc44c5-2964-4208-b5be-9e6c39b5fcba
+		summarizeBy: sum
+		sourceColumn: outstanding_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_store_replenishment' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_store_replenishment = Source{[Schema="retail",Item="fact_store_replenishment"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_store_replenishment,{"retail.dim_date(request_date_key)", "retail.dim_product", "retail.dim_store", "retail.dim_warehouse", "retail.dim_date(expected_delivery_date_key)", "retail.dim_date(actual_delivery_date_key)"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

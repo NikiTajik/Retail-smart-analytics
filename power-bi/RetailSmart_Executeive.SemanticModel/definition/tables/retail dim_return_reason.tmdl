@@ -1,0 +1,66 @@
+table 'retail dim_return_reason'
+	lineageTag: 71ba266d-a654-47bb-a7ef-13b6a5c9f7ed
+
+	column return_reason_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 29902c53-77e0-4e6b-8e3b-7f2f3129feeb
+		summarizeBy: none
+		sourceColumn: return_reason_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_reason_code
+		dataType: string
+		lineageTag: cd7e4d98-151e-41f4-ba1d-a75108615c3d
+		summarizeBy: none
+		sourceColumn: return_reason_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_reason_name
+		dataType: string
+		lineageTag: 89b6282e-de82-4eea-9d25-b2680084ff39
+		summarizeBy: none
+		sourceColumn: return_reason_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_category
+		dataType: string
+		lineageTag: 1fbedf33-d9c9-479b-85d0-209f559729af
+		summarizeBy: none
+		sourceColumn: return_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 4e0136ed-7bd8-4ee7-9e7d-894e95f89026
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a203984e-04c8-4fb8-a8e4-4b3c598c44d3
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_return_reason' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_return_reason = Source{[Schema="retail",Item="dim_return_reason"]}[Data]
+				in
+				    retail_dim_return_reason
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

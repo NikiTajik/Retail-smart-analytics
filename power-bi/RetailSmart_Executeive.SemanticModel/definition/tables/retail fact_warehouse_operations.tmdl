@@ -1,0 +1,215 @@
+table 'retail fact_warehouse_operations'
+	lineageTag: 55da46b5-e0ad-405c-9572-96a7e487bb2b
+
+	column operation_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 519127f7-7bce-484e-a464-a3aa8686bb60
+		summarizeBy: sum
+		sourceColumn: operation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c419995-15ce-490f-bee4-88280a6f850f
+		summarizeBy: sum
+		sourceColumn: shipment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 977ff806-d4c0-4254-95b5-ba94e26cef8f
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f9b8a33-6985-4d49-af95-06cc8c51508d
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_arrival_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 214d2b72-d9b2-4498-b9d6-22a604838882
+		summarizeBy: none
+		sourceColumn: truck_arrival_time
+
+		variation Variation
+			isDefault
+			relationship: 0d92a37c-9f8c-4751-8fcf-d4c70dcea021
+			defaultHierarchy: LocalDateTable_dede9502-8b3b-4fdb-adad-fed659d89db9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column unloading_start_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa4dec33-e085-49f7-9181-11fce601bb96
+		summarizeBy: none
+		sourceColumn: unloading_start_time
+
+		variation Variation
+			isDefault
+			relationship: 7da6d746-506a-4522-9fde-5b0300ed146c
+			defaultHierarchy: LocalDateTable_9630f33f-c81e-4d38-8f23-1970a6b6abff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column unloading_end_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd4890da-e690-4d60-be2e-e2ac217af63f
+		summarizeBy: none
+		sourceColumn: unloading_end_time
+
+		variation Variation
+			isDefault
+			relationship: ce0653ce-3855-4068-9b54-84c75ea78a69
+			defaultHierarchy: LocalDateTable_3c558aa6-7a78-4518-9be5-185345dc73e1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column putaway_end_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1a993e64-4e62-434a-ba6e-44d58660d9a3
+		summarizeBy: none
+		sourceColumn: putaway_end_time
+
+		variation Variation
+			isDefault
+			relationship: 91d113f4-490b-4fd0-8cdd-b1a61d4834d4
+			defaultHierarchy: LocalDateTable_a42dbdf9-8fb3-4595-a5f9-b32f451c0f02.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column pallet_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 957a65fc-f9a2-4421-9ae9-71ba1776ad30
+		summarizeBy: sum
+		sourceColumn: pallet_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3324ad9a-580a-4d30-9362-41feb5754aed
+		summarizeBy: sum
+		sourceColumn: employee_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column forklift_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 03cb5c6e-8776-4fe6-b650-9aa5d3c3cdf0
+		summarizeBy: sum
+		sourceColumn: forklift_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_processing_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4727e4cc-dfcc-4043-879f-6046e9fca076
+		summarizeBy: sum
+		sourceColumn: planned_processing_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column labor_cost
+		dataType: double
+		lineageTag: afdebc06-a270-4d6d-ae43-c2065bc1a46e
+		summarizeBy: sum
+		sourceColumn: labor_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equipment_cost
+		dataType: double
+		lineageTag: e383bad3-b1d0-4de0-bf40-e47674175401
+		summarizeBy: sum
+		sourceColumn: equipment_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column waiting_minutes
+		dataType: double
+		lineageTag: e4661a0e-a2f8-4cdf-8bec-f9b0a98099cb
+		summarizeBy: sum
+		sourceColumn: waiting_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unloading_minutes
+		dataType: double
+		lineageTag: 473122e3-188e-4c6c-b1b2-4d0118eec3ae
+		summarizeBy: sum
+		sourceColumn: unloading_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column putaway_minutes
+		dataType: double
+		lineageTag: febed86b-fe48-4fc5-b784-5b54e977391b
+		summarizeBy: sum
+		sourceColumn: putaway_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_processing_minutes
+		dataType: double
+		lineageTag: 3cc577a9-ad08-4b72-8329-ea236926fbd2
+		summarizeBy: sum
+		sourceColumn: total_processing_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_operation_cost
+		dataType: double
+		lineageTag: 1f2f959b-9e0d-4cd2-b007-fba8129b1b1b
+		summarizeBy: sum
+		sourceColumn: total_operation_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'retail fact_warehouse_operations' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_warehouse_operations = Source{[Schema="retail",Item="fact_warehouse_operations"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_warehouse_operations,{"retail.dim_date", "retail.dim_warehouse", "retail.fact_inbound_shipment"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

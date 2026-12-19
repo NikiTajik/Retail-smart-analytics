@@ -1,0 +1,244 @@
+{
+  "name": "Retail Smart | Executive Dark",
+  "dataColors": [
+    "#2DD4BF",
+    "#38BDF8",
+    "#68D391",
+    "#F6C86E",
+    "#A78BFA",
+    "#FB7185",
+    "#81A1C1",
+    "#22D3EE"
+  ],
+  "foreground": "#F3F8FC",
+  "background": "#1B344D",
+  "foregroundNeutralSecondary": "#A9BBCD",
+  "foregroundNeutralTertiary": "#819CB2",
+  "tableAccent": "#2DD4BF",
+  "good": "#2DD4BF",
+  "neutral": "#F6C86E",
+  "bad": "#FB7185",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3F8FC"
+    },
+    "title": {
+      "fontSize": 17,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3F8FC"
+    },
+    "header": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3F8FC"
+    },
+    "label": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI",
+      "color": "#A9BBCD"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1B344D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "width": 1,
+            "radius": 12,
+            "color": {
+              "solid": {
+                "color": "#294760"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 17
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "showAxisTitle": false,
+            "fontSize": 12,
+            "labelColor": {
+              "solid": {
+                "color": "#A9BBCD"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#294760"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "showAxisTitle": false,
+            "fontSize": 12,
+            "labelColor": {
+              "solid": {
+                "color": "#A9BBCD"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#294760"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "left": 20,
+            "right": 20,
+            "top": 14,
+            "bottom": 14
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0D2035"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 28,
+            "fontColor": {
+              "solid": {
+                "color": "#F3F8FC"
+              }
+            }
+          }
+        ],
+        "label": [
+          {
+            "$id": "default",
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#A9BBCD"
+              }
+            },
+            "position": "aboveValue"
+          }
+        ],
+        "padding": [
+          {
+            "$id": "default",
+            "paddingUniform": 16,
+            "paddingIndividual": false
+          }
+        ],
+        "outline": [
+          {
+            "$id": "default",
+            "show": true,
+            "lineColor": {
+              "solid": {
+                "color": "#294760"
+              }
+            }
+          }
+        ],
+        "borderCustom": [
+          {
+            "$id": "default",
+            "show": true,
+            "borderWeight": 1,
+            "borderColor": {
+              "solid": {
+                "color": "#294760"
+              }
+            }
+          }
+        ],
+        "shapeCustomRectangle": [
+          {
+            "$id": "default",
+            "rectangleRoundedCurve": 12
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 14
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "dropdown": [
+          {
+            "borderColor": {
+              "solid": {
+                "color": "#294760"
+              }
+            },
+            "borderRadius": 4
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

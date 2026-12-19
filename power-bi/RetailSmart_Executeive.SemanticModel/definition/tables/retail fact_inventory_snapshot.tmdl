@@ -1,0 +1,136 @@
+table 'retail fact_inventory_snapshot'
+	lineageTag: 4d9e6436-3747-4375-b76e-812a8e123717
+
+	column inventory_snapshot_key
+		dataType: int64
+		formatString: 0
+		lineageTag: db7d249d-f0eb-48c8-be5e-c8423beb7c63
+		summarizeBy: sum
+		sourceColumn: inventory_snapshot_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4212a37c-eb9c-488a-ae05-64bc306b3bfb
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ff6e3af6-d01a-4ee1-a053-acd40710e6ee
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: eb40653f-66ba-4a55-9b48-c93616d1c47c
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fdac7090-4a01-4c12-b757-db11aef2b542
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hand_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: a2f17b96-b07f-49fa-b08e-8525a9fb08d5
+		summarizeBy: sum
+		sourceColumn: on_hand_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserved_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f2b0f53e-8f9f-4039-a9ec-665c68f3c729
+		summarizeBy: sum
+		sourceColumn: reserved_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_transit_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: cfa8c1e1-c61f-43b1-8a03-a64df9324720
+		summarizeBy: sum
+		sourceColumn: in_transit_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_point
+		dataType: int64
+		formatString: 0
+		lineageTag: 81040ff7-ed7b-47a6-b86a-c96b2591adfd
+		summarizeBy: sum
+		sourceColumn: reorder_point
+
+		annotation SummarizationSetBy = Automatic
+
+	column safety_stock_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1beee734-72a2-434b-ae2d-e63efba15657
+		summarizeBy: sum
+		sourceColumn: safety_stock_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 2f9c24ad-ee63-40a4-9081-f3cd95ef8659
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inventory_value
+		dataType: double
+		lineageTag: b80ef32c-c771-4781-9293-6060d7bc46d7
+		summarizeBy: sum
+		sourceColumn: inventory_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column available_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 02478291-fa9e-49a0-b9cd-bade37fdbcda
+		summarizeBy: sum
+		sourceColumn: available_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_inventory_snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_inventory_snapshot = Source{[Schema="retail",Item="fact_inventory_snapshot"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_inventory_snapshot,{"retail.dim_date", "retail.dim_product", "retail.dim_store", "retail.dim_warehouse"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

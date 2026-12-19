@@ -1,0 +1,321 @@
+relationship e758813a-da0d-433a-bd76-7ca8066062cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_carrier'.contract_start_date
+	toColumn: LocalDateTable_5bcfdc71-ba3e-4755-b8f7-2a6aa573938b.Date
+
+relationship d38a799e-651e-45fd-8781-0f3858abcf17
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_carrier'.contract_end_date
+	toColumn: LocalDateTable_8ffad1a0-da58-43cc-8c83-c9365239fda1.Date
+
+relationship 794ece31-0a96-4f79-a02e-fb90b83d1eca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_customer'.birth_date
+	toColumn: LocalDateTable_cab9d713-10d8-423a-a6e2-51a356ff2e06.Date
+
+relationship 2952ef29-beec-4154-bf6f-a2ec2b778d3c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_customer'.registration_date
+	toColumn: LocalDateTable_fed3ad2f-d523-4877-bdc0-481bca7083a0.Date
+
+relationship b0e875c2-4547-4126-9cf2-f5ce27c903f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_date'.full_date
+	toColumn: LocalDateTable_70e139c3-9581-4e88-8a27-df6bdd779db4.Date
+
+relationship bd481f35-04f4-4751-9b14-61f5aab8a9c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_store'.opening_date
+	toColumn: LocalDateTable_24e238d7-c875-4299-ba6e-899ae341f458.Date
+
+relationship 022fd667-01ca-4d69-9519-16f6f8d48216
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_supplier'.contract_start_date
+	toColumn: LocalDateTable_be6f413e-b148-47d5-b211-b51d639065e0.Date
+
+relationship 6deb82d1-1bf9-4959-9619-a89fdd265d7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail dim_supplier'.contract_end_date
+	toColumn: LocalDateTable_01b46066-358f-4789-aad2-a006656d0344.Date
+
+relationship 56fce8ae-f6a5-4078-a118-3c7fc960759e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_inbound_shipment'.planned_departure
+	toColumn: LocalDateTable_ad184ebf-210e-4a17-9808-135d61f0e9e0.Date
+
+relationship 9e39ce42-4df3-4ae3-8708-ffe627685aa3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_inbound_shipment'.actual_departure
+	toColumn: LocalDateTable_86a74e9e-5d84-4955-8382-2936cb75c1d3.Date
+
+relationship a6887ca4-fade-4057-8821-f806a9077d7d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_inbound_shipment'.planned_arrival
+	toColumn: LocalDateTable_3ddae8aa-b434-4e5d-a1d6-59f61465d6bf.Date
+
+relationship 86109b83-d4aa-46f6-b41b-15dc51fe7187
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_inbound_shipment'.actual_arrival
+	toColumn: LocalDateTable_51c3f6eb-a21b-40c7-a2f3-8e789ca5e6e7.Date
+
+relationship fc71e58d-689e-4669-ac8f-9ba3ff3f17e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_inventory_movement'.movement_timestamp
+	toColumn: LocalDateTable_f2f750ac-4ca3-497d-9ebb-f587089becb4.Date
+
+relationship 0d92a37c-9f8c-4751-8fcf-d4c70dcea021
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_warehouse_operations'.truck_arrival_time
+	toColumn: LocalDateTable_dede9502-8b3b-4fdb-adad-fed659d89db9.Date
+
+relationship 7da6d746-506a-4522-9fde-5b0300ed146c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_warehouse_operations'.unloading_start_time
+	toColumn: LocalDateTable_9630f33f-c81e-4d38-8f23-1970a6b6abff.Date
+
+relationship ce0653ce-3855-4068-9b54-84c75ea78a69
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_warehouse_operations'.unloading_end_time
+	toColumn: LocalDateTable_3c558aa6-7a78-4518-9be5-185345dc73e1.Date
+
+relationship 91d113f4-490b-4fd0-8cdd-b1a61d4834d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'retail fact_warehouse_operations'.putaway_end_time
+	toColumn: LocalDateTable_a42dbdf9-8fb3-4595-a5f9-b32f451c0f02.Date
+
+relationship 1ccec7fa-8153-4204-8260-6831f8731bd6
+	isActive: false
+	fromColumn: 'retail dim_customer'.preferred_store_key
+	toColumn: 'retail dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship ae4c68a3-ea8d-4a0b-a199-6d60e4c252c0
+	fromColumn: 'retail dim_product'.category_key
+	toColumn: 'retail dim_category'.category_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship c3c9379e-7fde-4ea2-b070-9ebf6bff8dc3
+	fromColumn: 'retail fact_inbound_shipment'.carrier_key
+	toColumn: 'retail dim_carrier'.carrier_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship e66e1c2f-0083-4193-8c35-c8ffeaff2b09
+	fromColumn: 'retail fact_inbound_shipment'.ship_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 06d6c46e-0925-4dad-b24b-c8c90e38a0ff
+	fromColumn: 'retail fact_inbound_shipment'.supplier_key
+	toColumn: 'retail dim_supplier'.supplier_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 49e42cbd-5738-4caf-a1f9-4b1f170104db
+	fromColumn: 'retail fact_inbound_shipment'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship adcb4f49-27e6-4a32-9aa9-20af3b00ba68
+	fromColumn: 'retail fact_inventory_movement'.date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0ccc4d4c-c996-4350-bf78-6ab58b889fc9
+	fromColumn: 'retail fact_inventory_movement'.movement_type_key
+	toColumn: 'retail dim_inventory_movement_type'.movement_type_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 53e2fce0-c30b-4687-8301-229fcede6e9e
+	fromColumn: 'retail fact_inventory_movement'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d504b542-7470-4a81-8c2b-c44c8f01706a
+	fromColumn: 'retail fact_inventory_movement'.store_key
+	toColumn: 'retail dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 62780cf7-4dc7-4d3a-b691-6463fe016e8e
+	fromColumn: 'retail fact_inventory_movement'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0800b98d-aa75-48a3-840a-c816aac43e6c
+	fromColumn: 'retail fact_purchase_order'.actual_delivery_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 475d95d2-d259-45eb-a046-09237bc078b0
+	isActive: false
+	fromColumn: 'retail fact_purchase_order'.expected_delivery_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship caaa8b47-11fb-44a3-b21c-00d5f9f50da7
+	isActive: false
+	fromColumn: 'retail fact_purchase_order'.order_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 66e1e020-f606-4688-a656-2c1929be2f26
+	fromColumn: 'retail fact_purchase_order'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship db9a0224-053e-4c9d-b807-6be7f736227e
+	fromColumn: 'retail fact_purchase_order'.supplier_key
+	toColumn: 'retail dim_supplier'.supplier_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 93fdc96e-b245-4e86-8b63-7b06e9ec4d1e
+	fromColumn: 'retail fact_purchase_order'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 78f7c74e-905d-459a-bd0e-c80935e01524
+	fromColumn: 'retail fact_inventory_snapshot'.date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 992e4bdd-af1d-4c34-b185-865309464752
+	fromColumn: 'retail fact_inventory_snapshot'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 49108795-3491-4b4e-936b-f1c157cdac83
+	fromColumn: 'retail fact_inventory_snapshot'.store_key
+	toColumn: 'retail dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 54d1c541-2b9f-4dde-b339-2653fa2645cd
+	fromColumn: 'retail fact_inventory_snapshot'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1ad72538-e21e-4518-965d-103a57eaaa51
+	fromColumn: 'retail fact_returns'.date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4d9b2627-62d8-4694-8e97-4e53f2308256
+	fromColumn: 'retail fact_returns'.return_reason_key
+	toColumn: 'retail dim_return_reason'.return_reason_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 14a5df00-4f66-4cbc-83e2-532f6e9a8cff
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'retail fact_returns'.sales_key
+	toColumn: 'retail fact_sales'.sales_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a5dc6276-9b37-4a38-8df8-ae133603b83c
+	fromColumn: 'retail fact_sales'.customer_key
+	toColumn: 'retail dim_customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d6bcdcee-5487-4b63-a7ac-0822c4ff24fa
+	fromColumn: 'retail fact_sales'.date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9f364c7a-7d19-442e-be0f-b286decf7bed
+	fromColumn: 'retail fact_sales'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3ed8c312-8282-44f0-a72c-8d19c696a8ec
+	fromColumn: 'retail fact_sales'.store_key
+	toColumn: 'retail dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f106b6d6-4c5c-43bd-9d5e-dae960ebb6a9
+	fromColumn: 'retail fact_store_replenishment'.actual_delivery_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f6bc3926-1ec8-44c3-a580-83f6b16146c7
+	isActive: false
+	fromColumn: 'retail fact_store_replenishment'.expected_delivery_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3e594b76-4759-41e3-b1cc-936f7c69a822
+	isActive: false
+	fromColumn: 'retail fact_store_replenishment'.request_date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 98aba210-b9ea-4ea1-a736-602e874bd97f
+	fromColumn: 'retail fact_store_replenishment'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 14b3a5fd-4e44-40cc-bd14-0315d5ed2688
+	fromColumn: 'retail fact_store_replenishment'.store_key
+	toColumn: 'retail dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 87ce9895-80fa-4485-84cd-8425d00408b6
+	fromColumn: 'retail fact_store_replenishment'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f8762927-6baa-44cc-aaf4-ba20e868e063
+	fromColumn: 'retail fact_warehouse_operations'.date_key
+	toColumn: 'retail dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship db256792-f997-4bc9-8579-b92e35b0abc3
+	fromColumn: 'retail fact_warehouse_operations'.warehouse_key
+	toColumn: 'retail dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8f2fb586-2dfd-42a3-9bea-91bcab39d9ea
+	fromColumn: 'retail bridge_supplier_product'.product_key
+	toColumn: 'retail dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8e5b5f2b-fd43-4278-a51e-c4f9a7609cdc
+	fromColumn: 'retail bridge_supplier_product'.supplier_key
+	toColumn: 'retail dim_supplier'.supplier_key
+
+	annotation PBI_IsFromSource = FS
+

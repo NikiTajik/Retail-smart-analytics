@@ -1,0 +1,66 @@
+table 'retail dim_promotion_reason'
+	lineageTag: bc9dc2f7-71b3-43a5-82ae-57d80a11858f
+
+	column promotion_reason_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e0bf75f7-f250-407d-b60f-446594c732fb
+		summarizeBy: sum
+		sourceColumn: promotion_reason_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_reason_code
+		dataType: string
+		lineageTag: a21f40db-4eda-417a-bf6c-dd4afe98d226
+		summarizeBy: none
+		sourceColumn: promotion_reason_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_reason_name
+		dataType: string
+		lineageTag: 79c53187-7152-455b-a515-61630f489fb2
+		summarizeBy: none
+		sourceColumn: promotion_reason_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_category
+		dataType: string
+		lineageTag: 9fbf31fa-e735-4460-bcd2-2a3b7d46fe98
+		summarizeBy: none
+		sourceColumn: promotion_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 9c206797-b0cd-4522-ba98-7ccb3ce63fd4
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 93b6ace3-fbae-4aa0-9b18-132766240c91
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_promotion_reason' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_promotion_reason = Source{[Schema="retail",Item="dim_promotion_reason"]}[Data]
+				in
+				    retail_dim_promotion_reason
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

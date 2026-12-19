@@ -1,0 +1,149 @@
+table 'retail fact_purchase_order'
+	lineageTag: ab2a1fb1-fba5-41fc-8c6a-43af6f6552e6
+
+	column purchase_order_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 48742b7b-4e21-45c9-a9f3-47d595aa673d
+		summarizeBy: sum
+		sourceColumn: purchase_order_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_id
+		dataType: string
+		lineageTag: a96e07a9-2c8d-47ae-884d-361b8ea015b9
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c31d452-6db6-4678-97ac-0e7847653ef7
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dcb43db5-da2a-489b-8b01-a71c1c0178fb
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 013c2773-a441-4af0-9180-d68f9b97ffeb
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c04e1b8e-fc42-4cd0-a124-3547e959b3a0
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 13060a65-cf70-4d7a-ac8d-adeaede3e914
+		summarizeBy: sum
+		sourceColumn: order_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: debd6ade-eca4-4e51-b0fb-310a0fe870cf
+		summarizeBy: sum
+		sourceColumn: expected_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c13c674e-1571-4fed-b2e6-12fef4ae1ca4
+		summarizeBy: none
+		sourceColumn: actual_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: cd1a47c7-3ef3-4599-80e7-ed2bc2826283
+		summarizeBy: sum
+		sourceColumn: ordered_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 85abb37e-285e-40de-8b5c-fef41233baa1
+		summarizeBy: sum
+		sourceColumn: received_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_purchase_cost
+		dataType: double
+		lineageTag: 10e948fc-5498-4091-8ec5-295421c42c6b
+		summarizeBy: sum
+		sourceColumn: unit_purchase_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_status
+		dataType: string
+		lineageTag: eedfdfdf-1d1e-4dfc-bec0-a51cfeb55c6b
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_order_cost
+		dataType: double
+		lineageTag: df7375c9-3a7b-4a11-b5ea-b0e73eeffb5a
+		summarizeBy: sum
+		sourceColumn: total_order_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column outstanding_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e4e23f99-cace-40ff-a476-79eb3ceaa9da
+		summarizeBy: sum
+		sourceColumn: outstanding_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_purchase_order' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_purchase_order = Source{[Schema="retail",Item="fact_purchase_order"]}[Data]
+				in
+				    retail_fact_purchase_order
+
+	annotation PBI_ResultType = Table
+

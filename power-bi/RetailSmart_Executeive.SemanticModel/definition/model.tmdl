@@ -1,0 +1,57 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["retail dim_category","retail dim_carrier","retail dim_customer","retail dim_date","retail dim_inventory_movement_type","retail dim_product","retail dim_promotion_reason","retail dim_return_reason","retail dim_store","retail dim_supplier","retail dim_warehouse","retail fact_inbound_shipment","retail fact_inventory_movement","retail fact_purchase_order","retail fact_inventory_snapshot","retail fact_returns","retail fact_sales","retail fact_store_replenishment","retail fact_warehouse_operations","retail bridge_supplier_product"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'retail dim_category'
+ref table 'retail dim_carrier'
+ref table DateTableTemplate_fda69060-6035-4fc0-8f56-dfb45a3a6bba
+ref table LocalDateTable_5bcfdc71-ba3e-4755-b8f7-2a6aa573938b
+ref table LocalDateTable_8ffad1a0-da58-43cc-8c83-c9365239fda1
+ref table 'retail dim_customer'
+ref table LocalDateTable_cab9d713-10d8-423a-a6e2-51a356ff2e06
+ref table LocalDateTable_fed3ad2f-d523-4877-bdc0-481bca7083a0
+ref table 'retail dim_date'
+ref table LocalDateTable_70e139c3-9581-4e88-8a27-df6bdd779db4
+ref table 'retail dim_inventory_movement_type'
+ref table 'retail dim_product'
+ref table 'retail dim_promotion_reason'
+ref table 'retail dim_return_reason'
+ref table 'retail dim_store'
+ref table LocalDateTable_24e238d7-c875-4299-ba6e-899ae341f458
+ref table 'retail dim_supplier'
+ref table LocalDateTable_be6f413e-b148-47d5-b211-b51d639065e0
+ref table LocalDateTable_01b46066-358f-4789-aad2-a006656d0344
+ref table 'retail dim_warehouse'
+ref table 'retail fact_inbound_shipment'
+ref table LocalDateTable_ad184ebf-210e-4a17-9808-135d61f0e9e0
+ref table LocalDateTable_86a74e9e-5d84-4955-8382-2936cb75c1d3
+ref table LocalDateTable_3ddae8aa-b434-4e5d-a1d6-59f61465d6bf
+ref table LocalDateTable_51c3f6eb-a21b-40c7-a2f3-8e789ca5e6e7
+ref table 'retail fact_inventory_movement'
+ref table LocalDateTable_f2f750ac-4ca3-497d-9ebb-f587089becb4
+ref table 'retail fact_purchase_order'
+ref table 'retail fact_inventory_snapshot'
+ref table 'retail fact_returns'
+ref table 'retail fact_sales'
+ref table 'retail fact_store_replenishment'
+ref table 'retail fact_warehouse_operations'
+ref table LocalDateTable_dede9502-8b3b-4fdb-adad-fed659d89db9
+ref table LocalDateTable_9630f33f-c81e-4d38-8f23-1970a6b6abff
+ref table LocalDateTable_3c558aa6-7a78-4518-9be5-185345dc73e1
+ref table LocalDateTable_a42dbdf9-8fb3-4595-a5f9-b32f451c0f02
+ref table 'retail bridge_supplier_product'
+ref table _Measures
+
+ref cultureInfo en-CA
+

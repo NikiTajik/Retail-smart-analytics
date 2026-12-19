@@ -1,0 +1,138 @@
+table 'retail fact_inventory_movement'
+	lineageTag: e85602c8-725e-44c0-913b-399b65d3e615
+
+	column inventory_movement_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6031dcb2-e73b-46d2-acbd-ac58533f4822
+		summarizeBy: sum
+		sourceColumn: inventory_movement_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_id
+		dataType: string
+		lineageTag: 3be23af2-bf8c-4886-a58d-2fe864869846
+		summarizeBy: none
+		sourceColumn: movement_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a1d781d0-cdf8-4b33-8bee-55d39bebaedd
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 90764b5f-be34-48f9-832c-f109c860bb07
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 98743c71-1f89-4525-8aa9-60cad515d7ba
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a225a3f0-64f1-44cd-9091-e2b8311940d8
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 03016160-9e1d-49ac-aec1-6ca2da5fec27
+		summarizeBy: none
+		sourceColumn: movement_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b95c728-5dac-45f4-b3b8-6c97013643fa
+		summarizeBy: none
+		sourceColumn: movement_timestamp
+
+		variation Variation
+			isDefault
+			relationship: fc71e58d-689e-4669-ac8f-9ba3ff3f17e2
+			defaultHierarchy: LocalDateTable_f2f750ac-4ca3-497d-9ebb-f587089becb4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_change
+		dataType: int64
+		formatString: 0
+		lineageTag: 21dd6e4b-c026-4ca6-b6a6-525d73b5ae91
+		summarizeBy: sum
+		sourceColumn: quantity_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: d0329440-8352-4ee4-89c8-db19e3f9f9b8
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column movement_value
+		dataType: double
+		lineageTag: f944ae49-82bf-4fa2-989f-46c0b6d705af
+		summarizeBy: sum
+		sourceColumn: movement_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reference_id
+		dataType: string
+		lineageTag: e804c270-e21d-41b5-9554-115970755787
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: d98107f3-689d-44ff-9adb-4cc982f79698
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_inventory_movement' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_inventory_movement = Source{[Schema="retail",Item="fact_inventory_movement"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_inventory_movement,{"retail.dim_product", "retail.dim_store", "retail.dim_inventory_movement_type", "retail.dim_date", "retail.dim_warehouse"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

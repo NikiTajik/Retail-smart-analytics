@@ -1,0 +1,151 @@
+table _Measures
+	lineageTag: d51fddd7-bffe-4f8b-ad8c-5317c6e08c13
+
+	measure 'Total Gross Sales' =
+			
+			SUM('retail fact_sales'[gross_sales])
+		lineageTag: d7b01871-2a5d-42f1-a28f-8a26b142b113
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Net Sales' =
+			
+			SUM('retail fact_sales'[net_sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 10260858-be17-4e54-8c3e-145ba9e0bc70
+
+	measure 'Total Cost' =
+			
+			SUM('retail fact_sales'[total_cost])
+		lineageTag: ad5f14f4-4e23-4059-9801-045dc8f3142a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Gross Profit' =
+			
+			SUM('retail fact_sales'[gross_profit])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cb6fe171-15d0-44e2-b380-8fa1b3f23b84
+
+	measure 'Gross Profit Margin %' =
+			
+			DIVIDE([Total Gross Profit], [Total Net Sales], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 28e5ee42-40db-4a5d-9585-cbb07143635a
+
+	measure 'Total Transactions' =
+			
+			DISTINCTCOUNT('retail fact_sales'[transaction_id])
+		formatString: 0
+		lineageTag: 674e1579-8f6b-4c99-8209-973a236eb787
+
+	measure 'Average Transaction Value' =
+			
+			DIVIDE([Total Net Sales], [Total Transactions], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b10319a1-1cc3-4cea-b100-fdd93e24755b
+
+	measure 'Total Discount' =
+			
+			SUM('retail fact_sales'[discount_amount])
+		lineageTag: 78e57c5a-6099-4b5f-84a2-597e3f0bb5d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Units Sold' =
+			
+			SUM('retail fact_sales'[quantity])
+		formatString: 0
+		lineageTag: 1c2de8b7-89ef-4e60-9ee5-a84cc7955c72
+
+	measure 'Discount Rate %' =
+			
+			DIVIDE([Total Discount], [Total Gross Sales], 0)
+		lineageTag: 69b6e58c-6de6-4b59-b3f5-f892fcbb9ff6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales LY' =
+			
+			VAR SelectedYear =
+			    SELECTEDVALUE('retail dim_date'[year_number])
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedYear),
+			        CALCULATE(
+			            [Total Net Sales],
+			            REMOVEFILTERS('retail dim_date'),
+			            'retail dim_date'[year_number] = SelectedYear - 1
+			        )
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2b69547e-03dc-4367-b315-3414af38a4e4
+
+	measure 'Sales Growth YoY %' =
+			
+			VAR CurrentSales = [Total Net Sales]
+			VAR PreviousSales = [Monthly Net Sales LY]
+			RETURN
+			    IF(
+			        HASONEVALUE('retail dim_date'[year_number]),
+			        DIVIDE(
+			            CurrentSales - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9935bdbf-7b2d-4ea3-9cb7-035684689476
+
+	measure 'Sales Growth Color' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Sales Growth YoY %]), "#A9BBCD",
+			    [Sales Growth YoY %] > 0, "#2DD4BF",
+			    [Sales Growth YoY %] < 0, "#FB7185",
+			    "#A9BBCD"
+			)
+		lineageTag: 20151fa0-6a10-4cac-b87e-eb0aa1ce4a6e
+
+	measure 'Sales Growth Display' =
+			
+			VAR Growth = [Sales Growth YoY %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Growth), "N/A",
+			        Growth > 0, "▲ " & FORMAT(Growth, "0.00%"),
+			        Growth < 0, "▼ " & FORMAT(ABS(Growth), "0.00%"),
+			        "— 0.00%"
+			    )
+		lineageTag: 7297b88d-7a32-4bbf-8369-56bd41e67ee8
+
+	measure 'Monthly Net Sales LY' =
+			
+			VAR PreviousDates =
+			    SAMEPERIODLASTYEAR('retail dim_date'[full_date])
+			RETURN
+			    CALCULATE(
+			        [Total Net Sales],
+			        REMOVEFILTERS('retail dim_date'),
+			        PreviousDates
+			    )
+		lineageTag: 7d3771e6-1556-4a95-ba43-8f26528e85f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Placeholder
+		formatString: 0
+		lineageTag: 9cd16ca1-a445-4183-9cd8-6678a1f36ffa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 0)
+
+	annotation PBI_Id = 957e6cf8acc843a8aa91f90626a5fa42
+

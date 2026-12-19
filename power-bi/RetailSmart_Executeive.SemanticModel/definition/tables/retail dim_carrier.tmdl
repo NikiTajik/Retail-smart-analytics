@@ -1,0 +1,125 @@
+table 'retail dim_carrier'
+	lineageTag: 0398d18e-c1ea-4b39-a32e-bdf502b9c0db
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c58a8f9d-91d1-42a3-b30e-414efd7ad0f6
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_id
+		dataType: string
+		lineageTag: 55039aed-ff4a-4270-9625-1b87930d3b5b
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_name
+		dataType: string
+		lineageTag: 4b1f03bb-c0b0-4fe0-a68e-25e42f2a1f3a
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_type
+		dataType: string
+		lineageTag: c02a786a-58da-419f-8289-5e0008b3dc6f
+		summarizeBy: none
+		sourceColumn: carrier_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column headquarters_city
+		dataType: string
+		lineageTag: 85003531-4633-43e2-a973-49507b20c76e
+		summarizeBy: none
+		sourceColumn: headquarters_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: c15459c9-e129-4718-a5c7-4c9965c658c6
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_refrigerated_transport
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 04d9e7cb-68f6-4c86-8ed8-152a42cf7f11
+		summarizeBy: none
+		sourceColumn: has_refrigerated_transport
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_tracking_system
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9368378d-7990-455d-a1c5-529d74c508ca
+		summarizeBy: none
+		sourceColumn: has_tracking_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ec3d2e3b-d5f5-4683-9661-49f724d94e79
+		summarizeBy: none
+		sourceColumn: contract_start_date
+
+		variation Variation
+			isDefault
+			relationship: e758813a-da0d-433a-bd76-7ca8066062cf
+			defaultHierarchy: LocalDateTable_5bcfdc71-ba3e-4755-b8f7-2a6aa573938b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contract_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 37203d25-953b-4040-bce2-690aa0062526
+		summarizeBy: none
+		sourceColumn: contract_end_date
+
+		variation Variation
+			isDefault
+			relationship: d38a799e-651e-45fd-8781-0f3858abcf17
+			defaultHierarchy: LocalDateTable_8ffad1a0-da58-43cc-8c83-c9365239fda1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d6e95f27-56f2-4038-9aa1-eca4f1b34549
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail dim_carrier' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_dim_carrier = Source{[Schema="retail",Item="dim_carrier"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_dim_carrier,{"retail.fact_inbound_shipment"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

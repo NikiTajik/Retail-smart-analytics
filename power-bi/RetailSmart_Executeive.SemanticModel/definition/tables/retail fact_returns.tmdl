@@ -1,0 +1,108 @@
+table 'retail fact_returns'
+	lineageTag: 92166b03-59c3-4475-a5f8-ec5aedbc1c77
+
+	column return_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ecfac175-c5c3-413a-b401-32a2f5acd1d4
+		summarizeBy: sum
+		sourceColumn: return_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_id
+		dataType: string
+		lineageTag: 0d005a63-950f-4c5d-99ad-1c88105e34f6
+		summarizeBy: none
+		sourceColumn: return_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c730ddd-1905-4c3e-91d5-781da03565d7
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dc1e841-cea7-43e0-bd23-2eec223f7b74
+		summarizeBy: sum
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 870744f9-cba0-442d-b26b-d93abc02f130
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_reason_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 55bda55c-59bc-4342-9ca7-0b66d1a99b21
+		summarizeBy: none
+		sourceColumn: return_reason_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 98aaa804-b4d7-49d9-ac0c-cb77a6f3ff92
+		summarizeBy: sum
+		sourceColumn: return_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_amount
+		dataType: double
+		lineageTag: 39621181-e394-4031-b791-b5f983fd86cc
+		summarizeBy: sum
+		sourceColumn: refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column restocking_cost
+		dataType: double
+		lineageTag: 22e815af-0a0c-41ee-9a01-b925e8d9e8d8
+		summarizeBy: sum
+		sourceColumn: restocking_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_resellable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 889956c9-5324-45ab-aaf8-f723ae4dd059
+		summarizeBy: none
+		sourceColumn: is_resellable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'retail fact_returns' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "retailsmart_demo"),
+				    retail_fact_returns = Source{[Schema="retail",Item="fact_returns"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(retail_fact_returns,{"retail.dim_date", "retail.dim_return_reason", "retail.fact_sales"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
