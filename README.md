@@ -74,7 +74,7 @@ The Power BI semantic model contains 38 business relationships, including 32 act
 
 ### Detailed Entity Relationship Diagram (ERD)
 
-[View the detailed RetailSmart Semantic Model ERD](power-bi/RetailSmart_Semantic_Model_ERD.png)
+![RetailSmart Semantic Model ERD](power-bi/RetailSmart_Semantic_Model_ERD.png)
 
 
 ## Business KPIs
