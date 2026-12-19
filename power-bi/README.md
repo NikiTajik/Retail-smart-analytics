@@ -4,7 +4,12 @@
 
 An interactive executive dashboard designed to monitor retail business performance.
 
+### Dashboard Preview
+
+![Sales & Profitability Analytics](./Sales-Profitability-Dashboard.png)
+
 ### Key Features
+
 - Total Net Sales
 - Total Gross Profit
 - Gross Profit Margin
@@ -17,10 +22,12 @@ An interactive executive dashboard designed to monitor retail business performan
 - Interactive Filters
 
 ### Tools
+
 - Power BI Desktop
 - DAX
 - Power Query
 - PostgreSQL
+
 ---
 
 ## Supplier Performance & Risk Analytics
@@ -29,7 +36,7 @@ An interactive Power BI dashboard designed to evaluate supplier reliability, pro
 
 ### Dashboard Preview
 
-![Supplier Performance & Risk Analytics](Supplier%20Performance%20%26%20risk%20Analytics2.jpg)
+![Supplier Performance & Risk Analytics](./Supplier%20Performance%20%26%20risk%20Analytics2.jpg)
 
 ### Key Performance Indicators (KPIs)
 
@@ -70,5 +77,7 @@ Despite a high order fulfillment rate of 98.43%, the on-time delivery rate is on
 - Power Query
 - PostgreSQL
 - Dimensional Data Modeling
+
+---
 
 *This portfolio project uses simulated retail data for analytical demonstration purposes.*
