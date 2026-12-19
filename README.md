@@ -2,6 +2,8 @@
 
 An end-to-end analytics project simulating retail and supply chain operations, from procurement and inventory management to sales performance and executive reporting.
 
+![RetailSmart Ecosystem](RetailSmart%20retail%20supply%20chain%20ecosystem.png)
+
 ## Project Overview
 
 RetailSmart demonstrates how raw retail data can be transformed into structured, reliable, and actionable business insights using Python, PostgreSQL, and Power BI.
