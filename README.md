@@ -62,6 +62,27 @@ and supply chain operational risks.
 
 [Explore Power BI Documentation](power-bi/) for the semantic 
 model, DAX measures, table relationships, and dashboard setup.
+### 3. AI & Executive Insights
+
+This dashboard uses Power BI's AI-powered visuals to identify
+profitability drivers and explore gross profit distribution
+across product categories, store types, and provinces.
+
+#### Key Features
+- AI-powered Key Influencers analysis
+- Interactive Decomposition Tree
+- Year-over-year sales growth tracking
+- Executive KPIs and strategic recommendations
+
+#### Key Business Insights — 2026
+- Electronics generated 73.6% of total gross profit.
+- Supermarkets contributed 54.2% of electronics gross profit.
+- Ontario and Saskatchewan accounted for 60.8% of supermarket electronics gross profit.
+- Grocery showed the strongest positive association with gross profit margin.
+
+#### Dashboard Preview
+
+![AI & Executive Insights](power-bi/AI%20%26%20Executive%20Insights.jpg)
 
 ## Project Highlights
 
