@@ -8,10 +8,7 @@ The objective is to transform procurement data into actionable business insights
 
 ## 2. Dashboard Preview
 
-![Supplier Performance & Risk Analytics](./supplier-dashboard-preview.webp)
-
-> **Note:** Make sure the image file in your repository is renamed to `supplier-dashboard-preview.webp` (without spaces or `&`).
-
+![Supplier Performance & Risk Analytics](https://raw.githubusercontent.com/NikiTajik/Retail-smart-analytics/main/power-bi/Supplier%20Performance%20%26%20risk%20Analytics2.jpg)
 ## 3. Key Performance Indicators
 
 | KPI | Result |
