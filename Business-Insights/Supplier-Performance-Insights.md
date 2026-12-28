@@ -94,7 +94,7 @@ High outstanding quantities may create inventory availability and replenishment 
 
 Armstrong-Andrews deserves particular attention because of its low on-time delivery rate, substantial outstanding quantity, and extended average delivery delay.
 
-Shea Group also represents a significant operational exposure due to its high procurement spending, largest outstanding quantity, and average delay of 70.10 hours.
+Shea Group also represents a significant operational exposure due to its high procurement spending ($47.30M), largest outstanding quantity (7,200 units), average delay of 70.10 hours, and a shipping cost variance of $2,458.40.
 
 </details>
 
