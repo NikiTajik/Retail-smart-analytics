@@ -2,18 +2,15 @@
 
 ## 1. Business Objective
 
-This interactive Power BI dashboard evaluates supplier 
-performance across the RetailSmart supply chain to identify 
-procurement inefficiencies, delivery risks, outstanding 
-orders, and opportunities for operational improvement.
+This interactive Power BI dashboard evaluates supplier performance across the RetailSmart supply chain to identify procurement inefficiencies, delivery risks, outstanding orders, and opportunities for operational improvement.
 
-The objective is to transform procurement data into 
-actionable business insights that support supplier 
-management and strategic decision-making.
+The objective is to transform procurement data into actionable business insights that support supplier management and strategic decision-making.
 
 ## 2. Dashboard Preview
 
-![Supplier Performance & Risk Analytics](Supplier%20Performance%20%26%20risk%20Analytics2.webp)
+![Supplier Performance & Risk Analytics](./supplier-dashboard-preview.webp)
+
+> **Note:** Make sure the image file in your repository is renamed to `supplier-dashboard-preview.webp` (without spaces or `&`).
 
 ## 3. Key Performance Indicators
 
@@ -29,45 +26,49 @@ management and strategic decision-making.
 
 ## 4. Key Business Insights
 
-### 4.1. Poor Delivery Reliability
+Click on each insight below to expand the details:
 
-Despite a strong order fulfillment rate of 98.43%, 
-only 30.02% of deliveries are completed on time.
+<details>
+<summary><b>4.1. Poor Delivery Reliability</b></summary>
+<br>
 
-This indicates that suppliers generally fulfill orders, 
-but delivery reliability remains a significant 
-operational challenge.
+Despite a strong order fulfillment rate of 98.43%, only 30.02% of deliveries are completed on time.
+
+This indicates that suppliers generally fulfill orders, but delivery reliability remains a significant operational challenge.
 
 Potential business risks include:
-
 - Inventory shortages
 - Stockouts
 - Disrupted replenishment schedules
 - Increased operational costs
 - Reduced customer satisfaction
 
-### 4.2. Supplier Spending Concentration
+</details>
 
-Shea Group and Williamson and Sons represent the two 
-largest suppliers by purchase cost.
+<details>
+<summary><b>4.2. Supplier Spending Concentration</b></summary>
+<br>
+
+Shea Group and Williamson and Sons represent the two largest suppliers by purchase cost.
 
 | Supplier | Purchase Cost |
 |---|---:|
 | Shea Group | $47.30M |
 | Williamson and Sons | $39.92M |
 
-Together, these suppliers account for approximately 
-12.74% of total procurement spending.
+Together, these suppliers account for approximately 12.74% of total procurement spending.
 
-Their high purchasing volumes make their operational 
-performance particularly important to RetailSmart.
+Their high purchasing volumes make their operational performance particularly important to RetailSmart.
 
-### 4.3. Outstanding Order Risk
+</details>
+
+<details>
+<summary><b>4.3. Outstanding Order Risk</b></summary>
+<br>
 
 Approximately 177,000 units remain outstanding.
 
-The suppliers with the highest outstanding quantities 
-include:
+The suppliers with the highest outstanding quantities include:
 
 | Supplier | Outstanding Quantity |
 |---|---:|
@@ -77,13 +78,15 @@ include:
 | Armstrong-Andrews | 5,550 |
 | Callahan and Sons | 5,450 |
 
-These five suppliers account for 30,240 outstanding 
-units, approximately 17.1% of the total.
+These five suppliers account for 30,240 outstanding units, approximately 17.1% of the total.
 
-High outstanding quantities may create inventory 
-availability and replenishment risks.
+High outstanding quantities may create inventory availability and replenishment risks.
 
-### 4.4. High-Risk Supplier Identification
+</details>
+
+<details>
+<summary><b>4.4. High-Risk Supplier Identification</b></summary>
+<br>
 
 | Supplier | On-Time Delivery | Average Delay | Outstanding Qty |
 |---|---:|---:|---:|
@@ -92,30 +95,28 @@ availability and replenishment risks.
 | Armstrong-Andrews | 19.23% | 55.62 H | 5,550 |
 | Callahan and Sons | 25.86% | 49.37 H | 5,450 |
 
-Armstrong-Andrews deserves particular attention because 
-of its low on-time delivery rate, substantial outstanding 
-quantity, and extended average delivery delay.
+Armstrong-Andrews deserves particular attention because of its low on-time delivery rate, substantial outstanding quantity, and extended average delivery delay.
 
-Shea Group also represents a significant operational 
-exposure due to its high procurement spending, largest 
-outstanding quantity, and average delay of 70.10 hours.
+Shea Group also represents a significant operational exposure due to its high procurement spending, largest outstanding quantity, and average delay of 70.10 hours.
 
-### 4.5. Procurement Trend Analysis
+</details>
 
-Monthly purchase order values fluctuate significantly 
-throughout the reporting period.
+<details>
+<summary><b>4.5. Procurement Trend Analysis</b></summary>
+<br>
+
+Monthly purchase order values fluctuate significantly throughout the reporting period.
 
 Monitoring these fluctuations can support:
-
 - Procurement planning
 - Budget allocation
 - Supplier capacity planning
 - Inventory replenishment
 - Warehouse resource planning
 
-Further analysis is required to determine whether these 
-fluctuations are driven by seasonality, demand changes, 
-or procurement decisions.
+Further analysis is required to determine whether these fluctuations are driven by seasonality, demand changes, or procurement decisions.
+
+</details>
 
 ## 5. Business Recommendations
 
@@ -130,8 +131,7 @@ or procurement decisions.
 
 ## 6. Business Value
 
-This dashboard supports data-driven decision-making 
-across procurement and supply chain operations by enabling:
+This dashboard supports data-driven decision-making across procurement and supply chain operations by enabling:
 
 - Early identification of supplier risks
 - Improved inventory availability
@@ -153,5 +153,4 @@ across procurement and supply chain operations by enabling:
 
 ---
 
-Part of the RetailSmart End-to-End Retail Analytics 
-and Data Warehouse Project.
+Part of the RetailSmart End-to-End Retail Analytics and Data Warehouse Project.
