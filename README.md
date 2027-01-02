@@ -148,6 +148,15 @@ The Decomposition Tree enables interactive exploration of gross profit across mu
 | Geographic profit concentration | Investigate regional demand and store-level performance |
 | Low-margin product categories | Review pricing, procurement costs, and promotional strategies |
 | Supplier delivery delays | Review supplier performance agreements and delivery processes |
+---
+
+## AI Executive Copilot (`ai-copilot/`)
+
+An evidence-grounded reporting layer built on top of the RetailSmart KPI snapshot to automate executive memos without sending raw warehouse tables to an LLM:
+
+- **Input contract:** `ai-copilot/sample-outputs/kpi-context-2026.json` (aggregated KPIs and risk metrics rather than raw transaction rows).
+- **Generation:** `ai-copilot/generate-memo.py` calls the Gemini API when `GEMINI_API_KEY` is set, and falls back to a deterministic offline memo when offline or unauthenticated.
+- **Verification:** `ai-copilot/verify-memo.py` checks that core KPI figures in `ai-copilot/sample-outputs/executive-memo-2026.md` reconcile with the JSON context.
 
 ---
 
@@ -305,12 +314,15 @@ The Power BI semantic model contains 38 business relationships, including 32 act
 
 ## Repository Structure
 
+
+
 | Folder | Description |
 |---|---|
 | [Python](python/) | Data generation, ETL and validation |
 | [SQL](sql/) | Database schema, constraints and analytical views |
 | [Power BI](power-bi/) | Dashboards, semantic model and DAX measures |
 | [Business Insights](Business-Insights/) | Business findings and analytical recommendations |
+
 
 ---
 
