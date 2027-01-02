@@ -204,8 +204,8 @@ An evidence-grounded reporting layer built on top of the RetailSmart KPI snapsho
 ![DAX](https://img.shields.io/badge/DAX-E5A00D?style=for-the-badge)
 ![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
 ![Aiven](https://img.shields.io/badge/Aiven-FF3554?style=for-the-badge)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-| Gemini API | Evidence-grounded executive memo generation from aggregated KPI JSON |
+
+
 
 
 | Technology | Application |
@@ -219,7 +219,7 @@ An evidence-grounded reporting layer built on top of the RetailSmart KPI snapsho
 | Google Colab | Python development and notebook execution |
 | Aiven | Cloud-hosted PostgreSQL database |
 | GitHub | Version control and project documentation |
-
+| Gemini API | Evidence-grounded executive memo generation from aggregated KPI JSON |
 ---
 
 ## Project Architecture
