@@ -6,7 +6,7 @@ from urllib import error, request
 
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_PATH = BASE_DIR / "sample-outputs" / "kpi-context-2026.json"
-OUTPUT_PATH = BASE_DIR / "sample-outputs" / "executive_memo_2026.md"
+OUTPUT_PATH = BASE_DIR / "sample-outputs" / "executive-memo-2026.md"
 
 SYSTEM_PROMPT = """You are a Senior Retail & Business Analytics Manager advising executives
 at large retailers (e.g., Walmart, Costco).
